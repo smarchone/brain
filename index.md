@@ -10,121 +10,121 @@ What I keep learning across agents, systems, products and learning itself
 ## Agent Runtime
 [[brain/topics/where-agents-run|Agent Runtime →]]
 
-Where should an agent live, and what should it cost? An agent waits far more than it computes, so the bill is set by what each instance carries and where its state lives, not by compute.
+**Where should an agent live, and what should it cost?** Agents mostly wait, so the bill comes from what each one carries while idle, not from compute.
 
 ### Idle agents shouldn't each pay for a kernel
-Every process, container or VM carries its own kernel state, and when agents are many and mostly idle, that overhead is the bill. Isolate many agents inside one host process, or strip the OS away entirely, so only the work itself is paid for. _(5 briefs)_
+**A process, container or VM per agent is mostly overhead.** When agents are many and mostly idle, run many inside one host process, or drop the OS entirely, so you pay only for the work. _(5 briefs)_
 
 ### Every agent needs one long-lived home
-Stateless functions forget everything between requests, but agents and contended records need state that outlives a request and survives a crash. Route every request for one entity to a single owner that keeps its state, serializes access and sleeps when idle, and keep multi-step work in a journal that replays after a failure. _(5 briefs)_
+**Stateless functions forget; agents can't.** Give each agent or contended record one owner that keeps its state, handles one request at a time and sleeps when idle. Keep multi-step work in a journal that replays after a crash. _(5 briefs)_
 
-### If it can't wake itself, it's a bot
-A runtime that only runs when a request arrives can answer, but it can't follow up, check in or work on a schedule. Judge an agent runtime by whether it can wake without a user, with a timer and its own state. _(1 brief)_
+### Agents must wake without a request
+**A runtime that only answers requests can't follow up.** No checking in, no schedules. Judge a runtime by whether it can wake on its own, with a timer and its own state. _(1 brief)_
 
 ### Whoever builds the prompt reads it and pays
-A chat app with a system prompt and skills has to assemble the full prompt somewhere on every turn. Whoever assembles it can read every hidden instruction and is billed for the call, so choose that place on purpose; the other side can hold just the conversation. _(2 briefs)_
+**Someone assembles the full prompt every turn.** Whoever does can read every hidden instruction and pays for the call, so pick that place on purpose. _(2 briefs)_
 
 ## Product Strategy
 [[brain/topics/product-bets|Product Strategy →]]
 
-What is a product really selling, and does anyone want it? Free tiers, rented services and agent platforms each look like one thing and earn from another; these posts find where the money and the dependence actually land.
+**What is a product really selling, and does anyone want it?** Free tiers, rented services and agent platforms often earn from something other than what they show.
 
 ### Give it away when dependence is worth more
-Charging for something that costs almost nothing per extra user limits how many come to depend on it. Give the base layer away when wide dependence buys more than fees would (data, standards, leverage, a funnel), and charge where that dependence lands. _(3 briefs)_
+**Charging for something nearly free to serve caps how many depend on it.** Give the base layer away when wide dependence is worth more than fees, and charge where that dependence lands. _(3 briefs)_
 
-### Platforms sell agents their oldest abstraction
-Vendors present their agent offerings as new, but each is its founding abstraction reapplied to a new workload. To predict where a platform's agent stack is strong and where it strains, look at what it started from. _(2 briefs)_
+### Each platform's agent stack is its oldest idea
+**"New" agent platforms reapply their founding abstraction.** To predict where a platform's agent stack is strong and where it strains, look at what it started from. _(2 briefs)_
 
-### The loop is free; operations are the product
-The agent loop itself is small and widely copied: call the model, run tools, repeat. What costs teams time is everything around it: sandboxes, secrets, scheduling, persistence, hosting and evals. Judge an agent platform by which of those it takes off your hands. _(2 briefs)_
+### The agent loop is free; operations are the product
+**The loop (call the model, run tools, repeat) is small and widely copied.** What costs teams time is everything around it: sandboxes, secrets, scheduling, state, hosting, evals. Judge a platform by which of those it takes off your hands. _(2 briefs)_
 
 ### Rent the service, own the data
-Building or self-hosting a tool you don't sell saves a subscription but costs engineer time and on-call forever. Rent the running service, but keep the raw data and a thin wrapper of your own in front of it, so the vendor stays replaceable. _(2 briefs)_
+**Self-hosting a tool you don't sell costs engineers and on-call forever.** Rent the running service, but keep the raw data and a thin wrapper of your own, so the vendor stays replaceable. _(2 briefs)_
 
 ### Buyers pay for work done, not records kept
-A system that only records customers leaves people to do the chasing and reporting by hand. What buyers want is the work done (follow-ups, assignments, nudges), so judge a tool by what it does with its records, not how it stores them. _(2 briefs)_
+**A tool that only stores customers leaves the chasing to people.** Buyers want the follow-ups, assignments and nudges done, so judge a tool by what it does with its records. _(2 briefs)_
 
 ### Demand shows when people come back unasked
-Early prototypes collect polite praise and feature requests that say little about real pull. Test the smallest version of the core experience and watch one thing: whether people return, or ask for another round, without being prompted. _(1 brief)_
+**Polite praise and feature requests say little about real pull.** Test the smallest core experience and watch one thing: do people come back without being asked? _(1 brief)_
 
 ## Agent Orchestration
 [[brain/topics/building-with-agents|Agent Orchestration →]]
 
-How do I get real work out of agents? They work fast but forget between sessions, drift on their own output and break silently. Keep the judgment theirs and everything else fixed: code for the steps, written decisions for the direction, a clock on every handoff.
+**How do I get real work out of agents?** They're fast but forget, drift and fail silently. Let them judge; fix everything else in place.
 
 ### Scripts fetch; the model only decides
-When a model both gathers the data and decides, cost and mistakes grow with every item it touches. Let plain code fetch and shape the data and run the fixed steps, and hand the model only the judgment, returned in a form code can act on. _(4 briefs)_
+**A model that gathers data and decides gets costlier and sloppier per item.** Let plain code fetch the data and run the fixed steps. Hand the model only the judgment, returned in a form code can act on. _(4 briefs)_
 
 ### Every handoff needs a deadline and a report
-Delegated work goes quiet: nobody announces they are blocked or idle, and the delegator can't track every open task. Give each task a written brief, an agreed duration and one owner who reports back when the clock runs out, done or blocked. The same shape works for people and for agents. _(4 briefs)_
+**Delegated work goes quiet.** Nobody announces they're blocked or idle. Give each task a written brief, an agreed duration and one owner who reports back when time is up. It works for people and agents. _(4 briefs)_
 
 ### Agents drift unless decisions live outside them
-Agents forget between sessions and drift when they feed on their own output, so the same choices get re-made and contradicted. Write the goal and the decisions down where every agent reads them but none can change them, and measure the work against that. _(2 briefs)_
+**Agents forget between sessions and drift on their own output.** Write the goal and decisions where every agent reads them but none can change them, and check the work against that. _(2 briefs)_
 
 ### Your scaffolding expires with the next model
-Pipelines and workarounds built around a model's weaknesses turn into dead weight when the next model lands. Expect that scaffolding to be thrown away every few months, and put the effort into the core that gets stronger as models do. _(1 brief)_
+**Workarounds for a model's weaknesses become dead weight.** Expect to throw that scaffolding away every few months; invest in the core that gets stronger as models do. _(1 brief)_
 
 ## Verification
 [[brain/topics/trusting-agent-output|Verification →]]
 
-How do I know agent work is right? Agents produce more than anyone can review, so trust has to move away from the producer: an independent check decides what passes, real failures become permanent checks, and people own the definition of correct.
+**How do I know agent work is right?** Agents make more than anyone can review, so trust moves to a check the agent doesn't control.
 
 ### Agents shouldn't grade their own work
-An agent's own confidence, a model grader and tests written by the same agent share its blind spots. Gate output on a check that is independent of whoever produced it, and small enough to trust and rerun. _(3 briefs)_
+**Self-checks share the producer's blind spots.** Gate output on a check the producer doesn't control, small enough to trust and rerun. _(3 briefs)_
 
 ### Swarms pay off only behind a numeric gate
-Running many agents in parallel promises more attempts per hour, but their output collides and most of it is noise. Value appears only where a machine-checkable bar throws most of it away: each agent works in its own lane, and a change merges only if it beats main on a fixed benchmark. _(2 briefs)_
+**Most swarm output is noise.** It pays off only where a machine-checkable bar throws most of it away: each agent in its own lane, merging only if it beats main on a fixed benchmark. _(2 briefs)_
 
 ### Code is cheap; defining correct is the job
-Once code, and even proofs, are cheap to generate, the work left for people is deciding what correct means. People write and validate the specification, and machines implement and verify against it. A proof of the wrong property is still a proof, so the spec is where errors hide. _(2 briefs)_
+**When code and proofs are cheap, the human job is the spec.** People define what correct means; machines build and verify against it. A proof of the wrong property is still a proof. _(2 briefs)_
 
 ### Every caught failure should become a test
-A failure fixed once leaves nothing behind to stop it coming back, and invented test cases miss what real use hits. Route each failure caught in production or review into a permanent check, a regression test or a written definition, so the checks grow from real failures. _(2 briefs)_
+**A failure fixed once can come back.** Turn every failure caught in production or review into a permanent check, so the checks grow from real use. _(2 briefs)_
 
 ### Tool calls must match what the user asked
-Allow-lists fail for agents because the risk sits in the arguments: a hijacked agent calls tools it is allowed to call, with the wrong intent. Put a gateway in the path of every tool call that compares the call with the user's request, and record the agent as acting for that user. _(1 brief)_
+**Allow-lists miss the danger in the arguments.** A hijacked agent calls tools it's allowed to call, with the wrong intent. Check every tool call against the user's request. _(1 brief)_
 
 ## Context Engineering
 [[brain/topics/context-for-agents|Context Engineering →]]
 
-What should an agent know, and who decides it's true? Every team has the same models; what differs is the context. These posts are about where that context lives, what gets promoted into it, and who defines what the data means.
+**What should an agent know, and who decides it's true?** Every team has the same models; the context is what differs.
 
 ### One curated source beats a connector per tool
-Wiring an agent straight to every tool gives it many partial views, each with its own auth and schema, and no way to join them. Bring the sources into one governed layer that already holds the definitions, and give the agent a single entry point with a map of what's there. _(3 briefs)_
+**A connector per tool gives the agent partial views it can't join.** Bring sources into one governed layer that already holds the definitions, and give the agent one entry point with a map. _(3 briefs)_
 
 ### With the model fixed, context is the lever
-Most teams can't change the model, so quality has to come from somewhere else. Treat prompts, skills, docs and data as context sources, tune which ones reach the model and how well they're retrieved, and let evals tell you which layer failed. _(2 briefs)_
+**You can't change the model, so quality comes from context.** Treat prompts, skills, docs and data as context sources, tune what reaches the model, and let evals show which layer failed. _(2 briefs)_
 
 ### Session logs are noise until you promote them
-Raw session logs are mostly noise, and indexing them keeps superseded designs alive as contradictions. Distill decisions, constraints and failure modes into a few durable files beside the work, and make promotion into them an explicit step, so one session's mistake doesn't become everyone's belief. _(2 briefs)_
+**Indexing raw logs keeps dead designs alive as contradictions.** Distill decisions, constraints and failure modes into a few files beside the work, and make promotion an explicit step. _(2 briefs)_
 
-### Data means what the decision needs
-A schema fixed ahead of time bakes in one decision's reading of the data, and agents fill every gap with their own assumptions. Derive the fields and their meaning when a decision is made, from the question and the sources, then cache that definition with its evidence for the next decision of the same kind. _(1 brief)_
+### Define data per decision, not up front
+**A fixed schema bakes in one decision's reading of the data.** Agents fill the gaps with guesses. Derive the meaning when a decision is made, then cache that definition for the next decision of its kind. _(1 brief)_
 
 ## Learning
 [[brain/topics/learning-faster|Learning →]]
 
-How do I understand something new quickly and make it stick? Concrete cases over abstract summaries, practice on simulated situations, and saying my own read out loud to have it corrected.
+**How do I understand something new quickly and make it stick?** Concrete cases, practice on simulations, and saying my read out loud to get it corrected.
 
 ### Restate it yourself, then get corrected
-Reading an explanation feels like understanding until you try to restate it. After each answer, state your own one-line read and ask for it to be checked; the corrections show exactly where your picture was wrong. _(4 briefs)_
+**Reading feels like understanding until you try to restate it.** After each answer, say your own one-line read and ask for it to be checked. The corrections show exactly where you were wrong. _(4 briefs)_
 
 ### A few concrete cases beat an abstract summary
-Abstract descriptions of a product blur together and don't stick. Learn from a handful of concrete, sourced cases, including near-misses that show what it can't do, then compress them into one short table or pitch whose every line points back to a case. _(2 briefs)_
+**Abstract product descriptions blur together.** Learn from a handful of real cases, including near-misses that show limits, then compress them into one table or pitch that points back to them. _(2 briefs)_
 
 ### Practice judgment on simulations, not production
-Skills used under stress, such as running an incident, fade without practice, and practicing on live systems is costly and risky. Train on simulated situations that react to what the learner does, with the same tools they'd use for real, and score the behaviors that matter, not just the outcome. _(1 brief)_
+**Skills used under stress fade without practice, and live practice is risky.** Train on simulations that react to the learner, with their real tools, and score the behaviors, not just the outcome. _(1 brief)_
 
 ## System Design
 [[brain/topics/system-design|System Design →]]
 
-How do I design a system that stays simple as it grows? Lessons from everyday systems (live counts, bookings, games, content pipelines): split the fast number from the exact one, give one owner only the steps that must be undone, and keep the engine fixed while the data changes.
+**How do I keep a system simple as it grows?** Lessons from live counts, bookings, games and video pipelines.
 
 ### Build the engine once; ship variants as data
-When each variant changes code, every new version costs a rebuild and the variants drift apart. Build the engine once for the hardest case, and express everything that varies (tuning, content, configuration) as data it reads. _(3 briefs)_
+**When each variant changes code, variants cost rebuilds and drift apart.** Build the engine once for the hardest case, and make everything that varies data it reads. _(3 briefs)_
 
 ### Serve the live number fast; settle it later
-One number that must be both live and exact is expensive and fragile. Serve a cheap, fuzzy estimate for what people watch in real time, and compute the exact figure later in batch from the raw log, for anything money depends on. _(1 brief)_
+**One number that's both live and exact is costly and fragile.** Show a cheap estimate for what people watch live; compute the exact figure later, in batch, for anything money depends on. _(1 brief)_
 
 ### Orchestrate only what you must undo
-A central owner for a multi-step process is easy to reason about but couples every team to it; pure event chains decouple teams but leave nobody owning a failure. For each step, ask whether the whole is still correct if it fails: if not, one orchestrator owns and undoes it; if so, it just listens for events. _(1 brief)_
+**A central owner couples every team; pure event chains leave failures unowned.** For each step, ask: is the whole still correct if this fails? If not, an orchestrator owns and undoes it. If so, it just listens for events. _(1 brief)_

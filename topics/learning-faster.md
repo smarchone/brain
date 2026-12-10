@@ -4,33 +4,30 @@ updated: 2026-12-10
 ---
 # Learning
 
-How do I understand something new quickly and make it stick? Concrete cases over abstract summaries,
-practice on simulated situations, and saying my own read out loud to have it corrected.
+**How do I understand something new quickly and make it stick?** Concrete cases, practice on
+simulations, and saying my read out loud to get it corrected.
 
 ## Restate it yourself, then get corrected
 
-Reading an explanation feels like understanding until you try to restate it. After each answer, state
-your own one-line read and ask for it to be checked; the corrections show exactly where your picture was
-wrong.
+**Reading feels like understanding until you try to restate it.** After each answer, say your own
+one-line read and ask for it to be checked. The corrections show exactly where you were wrong.
 
-- Learning booking systems, pushing back on a first answer and stating syntheses to be checked (choreography is for decoupling teams; durable execution supplies the infra that makes simpler code possible) built the orchestration and Durable Object picture step by step. (yours) ([[convo-2026-09-09-booking-systems-orchestration-durable-objects|booking systems]])
-- Working through just-in-time ontologies, restating the talk as "schema is inferred just in time from the facts, sources and decision" and having it corrected, then asking for a simulation, turned a talk into a working model. (yours) ([[convo-2026-10-14-just-in-time-ontologies-cross-family-disagreemen|just-in-time ontologies]])
-- Testing Docker Agent, a stream of theses (an SDK packaged for Docker, sub-agents talking over A2A, only for simple agents) got corrected one by one: sub-agents are an in-process hierarchy, and "simple" describes the control flow, not the capability. (yours) ([[convo-2026-10-11-docker-agent-runtime-for-simple-agents|Docker Agent]])
-- Learning agent evals, stating "context is about signal and evals is about verification" and having it refined turned scattered eval concepts into one frame. (yours) ([[convo-2026-09-27-evals-mental-models|evals mental models]])
+- **Booking systems:** pushing back on a first answer and stating syntheses to be checked ("choreography is for decoupling teams") built the orchestration and Durable Object picture step by step. (yours) ([[convo-2026-09-09-booking-systems-orchestration-durable-objects|booking systems]])
+- **Just-in-time ontologies:** restating the talk as "schema is inferred just in time from the facts, sources and decision", getting corrected, then asking for a simulation turned a talk into a working model. (yours) ([[convo-2026-10-14-just-in-time-ontologies-cross-family-disagreemen|just-in-time ontologies]])
+- **Docker Agent:** a stream of guesses got corrected one by one. Sub-agents are an in-process hierarchy, and "simple" describes the control flow, not the capability. (yours) ([[convo-2026-10-11-docker-agent-runtime-for-simple-agents|Docker Agent]])
+- **Agent evals:** stating "context is about signal, evals are about verification" and having it refined pulled scattered concepts into one frame. (yours) ([[convo-2026-09-27-evals-mental-models|evals mental models]])
 
 ## A few concrete cases beat an abstract summary
 
-Abstract descriptions of a product blur together and don't stick. Learn from a handful of concrete,
-sourced cases, including near-misses that show what it can't do, then compress them into one short table
-or pitch whose every line points back to a case.
+**Abstract product descriptions blur together.** Learn from a handful of real cases, including
+near-misses that show limits, then compress them into one table or pitch that points back to them.
 
-- Learning Meta's Muse Spark from six sourced cases (canonical, real-world, edge, near-miss) laid out in one table gave the version worth rereading. (yours) ([[convo-2026-10-12-meta-muse-spark-personal-ai-use-cases-learned-in|Muse Spark]])
-- Learning HubSpot from seven scenarios, two of them near-misses, the CEO pitch was then built line by line from a buyer's fear and the scenario that answers it, so the cases became the pitch's evidence. ([[convo-2026-10-14-hubspot-as-a-lifecycle-system-of-record-action-l|HubSpot]])
+- **Muse Spark:** six sourced cases (typical, real-world, edge, near-miss) in one table gave the version worth rereading. (yours) ([[convo-2026-10-12-meta-muse-spark-personal-ai-use-cases-learned-in|Muse Spark]])
+- **HubSpot:** seven scenarios, two of them near-misses, then a CEO pitch built line by line from a buyer's fear and the scenario that answers it. The cases became the evidence. ([[convo-2026-10-14-hubspot-as-a-lifecycle-system-of-record-action-l|HubSpot]])
 
 ## Practice judgment on simulations, not production
 
-Skills used under stress, such as running an incident, fade without practice, and practicing on live
-systems is costly and risky. Train on simulated situations that react to what the learner does, with the
-same tools they'd use for real, and score the behaviors that matter, not just the outcome.
+**Skills used under stress fade without practice, and live practice is risky.** Train on simulations
+that react to the learner, with their real tools, and score the behaviors, not just the outcome.
 
-- Uptime Labs found that major incidents are lost to cognitive load and miscommunication, not missing dashboards, so it runs drills on synthetic telemetry that reacts to the responder, mirrors Datadog and Grafana, adds false leads so clues can't be memorized, and scores communication. ([[convo-2026-10-12-uptimelabs-simulation-core|Uptime Labs]])
+- **Uptime Labs:** major incidents are lost to overload and miscommunication, not missing dashboards. So drills run on fake telemetry that reacts to the responder, mirrors Datadog and Grafana, plants false leads, and scores communication. ([[convo-2026-10-12-uptimelabs-simulation-core|Uptime Labs]])

@@ -31,30 +31,28 @@ updated: 2026-12-09
 ---
 # Verification
 
-How do I know agent work is right? Agents produce more than anyone can review, so trust moves away
-from the producer: plain code gathers the data, a small independent checker decides what passes, and
-people own the definition of correct.
+**How do I know agent work is right?** Agents make more than anyone can review, so trust moves to a
+check the agent doesn't control.
 
 ## Agents shouldn't grade their own work
 
-An agent's own confidence, a model grader and tests written by the same agent share its blind spots.
-Gate output on a check that is independent of whoever produced it, and small enough to trust and
-rerun.
+**Self-checks share the producer's blind spots.** Gate output on a check the producer doesn't control,
+small enough to trust and rerun.
 
-- For agent evals, the answer key is the end state of a replayable environment rather than a stored answer, and requiring every one of k tries to pass exposes agents that a best-of-k score flatters. ([[convo-2026-09-27-evals-mental-models|evals mental models]])
-- Against: <a point that pushes back, same shape> ([[<brief>|<label>]])
+- **Evals:** the answer key is the end state of a replayable environment, not a stored answer. Model judges count only once they match human labels. ([[convo-2026-09-27-evals-mental-models|evals mental models]])
+- Against: **<the counter-claim>.** <the proof> ([[<brief>|<label>]])
 
-See also: The model decides; scripts fetch
+See also: Scripts fetch; the model only decides
 ```
 
 | part | shape | rule |
 |---|---|---|
-| **topic** (`#`, one file) | a **standard concept name**, 1–3 words in title case, then a 2–3 sentence intro that opens with the reader's question | The term a textbook chapter or wiki page would use, so it clicks without thought: "Verification", "Context Engineering", "System Design". No wordplay, questions, claims or invented phrases ("Who Checks the Agent", "Trusting agent output", "Agents shouldn't grade their own work" all fail). It answers **one question** a reader would bring ("how do I know agent work is right?"). No count limits: a topic is as big as its question. |
+| **topic** (`#`, one file) | a **standard concept name**, 1–3 words in title case, then an intro: the reader's question in bold, plus one plain sentence (no preview of the ideas) | The term a textbook chapter or wiki page would use, so it clicks without thought: "Verification", "Context Engineering", "System Design". No wordplay, questions, claims or invented phrases ("Who Checks the Agent", "Trusting agent output", "Agents shouldn't grade their own work" all fail). It answers **one question** a reader would bring ("how do I know agent work is right?"). No count limits: a topic is as big as its question. |
 | **idea** (`##`) | a short post; its title is the **claim**, ≤ 8 words, striking enough to click | Can a source be **for or against** it? ("Evals" fails, "Independent verification" is a label; "Agents shouldn't grade their own work" passes.) Plain words, no coined terms ("per-unit kernel", "merge-must-beat-main"). |
-| idea paragraph | the post's lede, 2–4 sentences: the problem, the claim, how it works | A newcomer understands the idea from this alone. No examples, numbers or names: those are the points. |
-| point (`- `) | **situation → what was done or argued → how it went**, 1–2 plain sentences + reference | **One point per brief per idea**, merging what serves the same argument; a second only for something unrelated. Lead with the situation (the product, company or setting), never a person's name. The outcome stays implicit: no "Result:" label. |
+| idea paragraph | the post's lede: **one bold sentence with the problem or claim**, then one plain sentence on how it works | A newcomer understands the idea from this alone. No examples, numbers or names: those are the points. |
+| point (`- `) | `**<case>:**` (1–3 words: the product, company or setting), then the claim, then the proof; 1–2 short sentences + reference | **One point per brief per idea**, merging what serves the same argument; a second only for something unrelated. Never a person's name as the tag. Claim first: no participle openers ("Comparing X, …"). One finding per sentence. |
 | `(yours)` | before the reference | Only on a point that is your own idea or frame (from a convo). Everything else is unmarked. |
-| `- Against:` | a point that pushes back, same shape | Always its own point. |
+| `- Against:` | `- Against: **<counter-claim>.**` then the proof | Always its own point. Keep `Against:` plain: the parser keys on it. |
 | `See also:` | other idea names, ` · `-separated | Optional. Use the exact idea names. |
 
 - **One home per claim.** Each claim in a brief feeds at most one idea; a claim that fits none stays in its brief.
@@ -63,7 +61,7 @@ See also: The model decides; scripts fetch
   "the model proposes, rules decide" are both about trusting output, but they are different ideas.
 - **Idea names are stable** between full refreshes. A full refresh reclusters from the points: ideas
   split, merge and get new titles freely (no 1:1 with the old ones). A delta reads a renamed idea as new.
-- Plain words. Write for someone who hasn't read the source.
+- Plain words. Write for someone who hasn't read the source, and who skims: see **Write for an ADHD reader** in SKILL.md.
 - Not stored: counts, dates, status. The page derives them.
 
 ## brain/brain.md

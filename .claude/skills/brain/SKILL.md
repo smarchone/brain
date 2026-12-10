@@ -34,7 +34,10 @@ S="python3 $B/brain.py"          # plain python3, no dependencies
 
 - **No approvals.** Decide, write, report.
 - **Formats:** [brief-format.md](brief-format.md), [brain-format.md](brain-format.md).
-- **Attention is the budget.** Idea names and points read in seconds. Short sentences, plain words.
+- **Write for an ADHD reader.** They read the title, the bold and the first five words of each line,
+  then leave. Every line pays off at its start: a bold tag, then the claim, then only the detail that
+  proves it. One finding per sentence; define jargon on the spot or cut it. If skimming the bold alone
+  doesn't give the idea, rewrite. A bold tag that only repeats the title is noise: cut it.
 - **Naming.** A topic is a standard concept, 1–3 words, the name a textbook chapter would use
   ("Verification", "Context Engineering", "Agent Runtime"): it must click without thought, so no
   wordplay, questions or claims. An idea is the claim (≤ 8 words). Topic → what it's about; idea → what it says.
@@ -71,12 +74,11 @@ A source is **new to the brain** when `$B/briefs/` has no brief for it and it is
 3. **Brief or convert** each. Many: work in parallel batches.
 4. **Place.** Read `$B/index.md` (every idea's paragraph in one file). For each new brief, compare its
    Aha and Learnings against those paragraphs and edit only the topic files it touches:
-   - **for** an idea → add **one point** for this brief (situation → what was done or argued → how it
-     went), merging its claims for that idea; `(yours)` if the frame is yours;
+   - **for** an idea → add **one point** for this brief (`**<case>:**` then the claim, then the proof), merging its claims for that idea; `(yours)` if the frame is yours;
    - **against** an idea → add an `- Against:` point;
    - neither, and the brief leans on it → a **new idea**, written as a short post: a claim title
-     (≤ 8 words, one a source could argue for or against, not a label), a 2–4 sentence lede (problem,
-     claim, how it works), then 1–2 points; under the topic whose question it answers, or a new topic
+     (≤ 8 words, one a source could argue for or against, not a label), a lede of one bold claim sentence plus one plain
+     sentence on how it works, then 1–2 points; under the topic whose question it answers, or a new topic
      file (a standard concept name, per **Naming**) with an intro if none does;
    - neither, and minor → it stays in the brief.
    Sharpen an idea's lede if the new brief changes what the idea is. Never rename or move ideas here.
