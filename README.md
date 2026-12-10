@@ -1,8 +1,10 @@
 # brain
 
 What I keep learning, kept as **topics › ideas › points** over the articles I clip and the
-conversations I've had with Claude. Each source gets a short brief; each brief adds a point under an
-idea; ideas sit in topics. Every refresh records what it added, so the brain grows by small, readable
+conversations I've had with Claude. The conversations are the ones I saved to
+[golden-convo](https://smarchone.github.io/golden-convo/), where you can read each one in full; here
+they're distilled and joined with everything else I've read. Each source gets a short brief; each
+brief adds a point under an idea; ideas sit in topics. Every refresh records what it added, so the brain grows by small, readable
 steps instead of a pile of notes.
 
 Read it: open [`index.md`](index.md) (the whole brain in one file), or `docs/brain.html` in a browser
@@ -28,8 +30,9 @@ from. A clipping and a conversation can sit under the same idea; that cross-link
 ## Building it
 
 The `/brain` skill in [`.claude/skills/brain/`](.claude/skills/brain/SKILL.md) maintains it with
-Claude Code (workflow in `SKILL.md`, formats in `brief-format.md` and `brain-format.md`). Sources
-(clippings and conversation transcripts) live outside this repo, in the folder above it.
+Claude Code (workflow in `SKILL.md`, formats in `brief-format.md` and `brain-format.md`). Sources live outside
+this repo: clippings in the folder above it, conversations in
+[golden-convo](https://github.com/smarchone/golden-convo).
 
 | command | does |
 |---|---|
