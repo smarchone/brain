@@ -1,7 +1,7 @@
 # Brain format
 
 The brain is what your saves and conversations add up to: **topic › idea › point**. It reads as plain
-markdown in Obsidian and renders to a local page. What each refresh added lives in `runs/`, one file
+markdown in Obsidian and renders to a local page, where each topic reads as a blog of short posts. What each refresh added lives in `runs/`, one file
 per refresh, in the same terms.
 
 ```
@@ -31,27 +31,27 @@ updated: 2026-12-09
 ---
 # Trusting agent output
 
-Agents produce more than anyone can review. These ideas move trust away from the producer: plain code
-gathers the data, a small independent checker decides what passes, and people own the definition of
-correct.
+How do I know agent work is right? Agents produce more than anyone can review, so trust moves away
+from the producer: plain code gathers the data, a small independent checker decides what passes, and
+people own the definition of correct.
 
-## Check agent output with something independent of the agent
+## Agents shouldn't grade their own work
 
 An agent's own confidence, a model grader and tests written by the same agent share its blind spots.
-The idea: gate output on a check that is independent of whoever produced it, and small enough to
-trust and rerun.
+Gate output on a check that is independent of whoever produced it, and small enough to trust and
+rerun.
 
 - For agent evals, the answer key is the end state of a replayable environment rather than a stored answer, and requiring every one of k tries to pass exposes agents that a best-of-k score flatters. ([[convo-2026-09-27-evals-mental-models|evals mental models]])
 - Against: <a point that pushes back, same shape> ([[<brief>|<label>]])
 
-See also: Let a script collect the data; the model only makes the call
+See also: The model decides; scripts fetch
 ```
 
 | part | shape | rule |
 |---|---|---|
-| **topic** (`#`, one file) | an area you'd browse, 1–4 words, then a 2–3 sentence intro | 3–10 ideas each; 4–8 topics in all |
-| **idea** (`##`) | a plain sentence saying what to do, about 12 words at most | A newcomer understands it without the paragraph. No coined terms ("per-unit kernel", "merge-must-beat-main"). A claim can be **for or against** it. |
-| idea paragraph | 2–4 sentences: the problem it answers and how it works | No examples, numbers or names: those are the points. |
+| **topic** (`#`, one file) | an area you'd browse, 1–4 words, then a 2–3 sentence intro that opens with the reader's question | It answers **one question** a reader would bring ("how do I know agent work is right?"). No count limits: a topic is as big as its question. |
+| **idea** (`##`) | a short post; its title is the **claim**, ≤ 8 words, striking enough to click | Can a source be **for or against** it? ("Evals" fails, "Independent verification" is a label; "Agents shouldn't grade their own work" passes.) Plain words, no coined terms ("per-unit kernel", "merge-must-beat-main"). |
+| idea paragraph | the post's lede, 2–4 sentences: the problem, the claim, how it works | A newcomer understands the idea from this alone. No examples, numbers or names: those are the points. |
 | point (`- `) | **situation → what was done or argued → how it went**, 1–2 plain sentences + reference | **One point per brief per idea**, merging what serves the same argument; a second only for something unrelated. Lead with the situation (the product, company or setting), never a person's name. The outcome stays implicit: no "Result:" label. |
 | `(yours)` | before the reference | Only on a point that is your own idea or frame (from a convo). Everything else is unmarked. |
 | `- Against:` | a point that pushes back, same shape | Always its own point. |
@@ -61,7 +61,8 @@ See also: Let a script collect the data; the model only makes the call
 - **An idea can start from one brief.** It grows when another brief adds a view.
 - **Same idea = same mechanism**, not the same subject. "A script collects, the model decides" and
   "the model proposes, rules decide" are both about trusting output, but they are different ideas.
-- **Idea names are stable.** Rename only in a full refresh. A delta reads a renamed idea as new.
+- **Idea names are stable** between full refreshes. A full refresh reclusters from the points: ideas
+  split, merge and get new titles freely (no 1:1 with the old ones). A delta reads a renamed idea as new.
 - Plain words. Write for someone who hasn't read the source.
 - Not stored: counts, dates, status. The page derives them.
 

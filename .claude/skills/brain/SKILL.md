@@ -71,10 +71,12 @@ A source is **new to the brain** when `$B/briefs/` has no brief for it and it is
    - **for** an idea → add **one point** for this brief (situation → what was done or argued → how it
      went), merging its claims for that idea; `(yours)` if the frame is yours;
    - **against** an idea → add an `- Against:` point;
-   - neither, and the brief leans on it → a **new idea** (plain-sentence name, paragraph, 1–2 points)
-     under the best topic; no topic fits → a new topic file with an intro;
+   - neither, and the brief leans on it → a **new idea**, written as a short post: a claim title
+     (≤ 8 words, one a source could argue for or against, not a label), a 2–4 sentence lede (problem,
+     claim, how it works), then 1–2 points; under the topic whose question it answers, or a new topic
+     file with an intro if none does;
    - neither, and minor → it stays in the brief.
-   Sharpen an idea's paragraph if the new brief changes what the idea is. Never rename or move ideas here.
+   Sharpen an idea's lede if the new brief changes what the idea is. Never rename or move ideas here.
 5. **Delta:** `$S delta` writes `runs/<date>.md`. Check it reads right; if not, delete it, fix the
    topic files, rerun. Replace its `summary:` TODO with 2–4 plain bullets drawn only from that file.
    Update `stance:` in `brain.md` only if it no longer holds.
@@ -84,16 +86,18 @@ A source is **new to the brain** when `$B/briefs/` has no brief for it and it is
 ## `/brain refresh full` (rare)
 
 1. Run an incremental refresh first, so every source has a brief here.
-2. Read every topic file and every brief's Aha and Learnings. Regroup into **topics** (4–8) holding
-   **ideas** (3–10 each). Keep every idea whose mechanism still holds, under its name; merge ideas
-   with the same mechanism; split an idea whose points argue different mechanisms; rename an idea
-   whose name no longer fits its points or isn't plain. Rewrite topic intros and idea paragraphs.
+2. Read every topic file and every brief's Aha and Learnings. Recluster the **points** into ideas
+   (short posts with claim titles) and the ideas into topics (one reader question each), with no
+   count limits and no 1:1 with the old ideas: merge what argues one mechanism, split what argues
+   two, retitle freely. Move points by reference, text unchanged. Rewrite each topic intro and each
+   idea's lede.
 3. `$S delta` (renamed or merged ideas show as new: expected here), write its summary listing the
    structural changes (new, merged, split, renamed, dropped), then `$S render` and commit (`brain: full refresh <date>`).
 4. Report in 3 lines. Over ~80 briefs: regroup per topic in batches, then reconcile names across topics.
 
 ## `/brain render`
 
-`$S render`: regenerates `index.md`, `briefs.md` and `docs/` (Latest maps the 10 newest
-briefs as topic › idea › brief; the All briefs tab lists all). Open `brain/docs/brain.html` in a browser; it
+`$S render`: regenerates `index.md`, `briefs.md` and `docs/`. The page opens on the first topic, a
+numbered index of its posts; Latest (sidebar) maps the 10 newest briefs as topic › idea › brief; All
+briefs lists every one. Open `brain/docs/brain.html` in a browser; it
 works from `file://`. Warnings name a run without a summary or a point citing a missing brief.
