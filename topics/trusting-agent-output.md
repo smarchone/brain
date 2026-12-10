@@ -2,7 +2,7 @@
 type: topic
 updated: 2026-12-10
 ---
-# Trusting agent output
+# Who Checks the Agent
 
 How do I know agent work is right? Agents produce more than anyone can review, so trust has to move
 away from the producer: an independent check decides what passes, real failures become permanent checks,

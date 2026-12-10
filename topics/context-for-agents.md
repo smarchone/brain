@@ -2,7 +2,7 @@
 type: topic
 updated: 2026-12-10
 ---
-# Context for agents
+# What the Agent Knows
 
 What should an agent know, and who decides it's true? Every team has the same models; what differs is
 the context. These posts are about where that context lives, what gets promoted into it, and who defines

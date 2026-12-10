@@ -2,7 +2,7 @@
 type: topic
 updated: 2026-12-10
 ---
-# System design
+# Simple Systems at Scale
 
 How do I design a system that stays simple as it grows? Lessons from everyday systems (live counts,
 bookings, games, content pipelines): split the fast number from the exact one, give one owner only the

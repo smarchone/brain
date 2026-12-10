@@ -29,7 +29,7 @@ the topic files already use for that brief.
 type: topic
 updated: 2026-12-09
 ---
-# Trusting agent output
+# Who Checks the Agent
 
 How do I know agent work is right? Agents produce more than anyone can review, so trust moves away
 from the producer: plain code gathers the data, a small independent checker decides what passes, and
@@ -49,7 +49,7 @@ See also: The model decides; scripts fetch
 
 | part | shape | rule |
 |---|---|---|
-| **topic** (`#`, one file) | an area you'd browse, 1–4 words, then a 2–3 sentence intro that opens with the reader's question | It answers **one question** a reader would bring ("how do I know agent work is right?"). No count limits: a topic is as big as its question. |
+| **topic** (`#`, one file) | a **chapter title**, 2–5 words in title case, then a 2–3 sentence intro that opens with the reader's question | It reads like a chapter in a book about the brain, not a category label or a post: "Who Checks the Agent", not "Trusting agent output" or "Agents shouldn't grade their own work". It names the chapter's subject with some character, never a claim (claims are the ideas). It answers **one question** a reader would bring ("how do I know agent work is right?"). No count limits: a topic is as big as its question. |
 | **idea** (`##`) | a short post; its title is the **claim**, ≤ 8 words, striking enough to click | Can a source be **for or against** it? ("Evals" fails, "Independent verification" is a label; "Agents shouldn't grade their own work" passes.) Plain words, no coined terms ("per-unit kernel", "merge-must-beat-main"). |
 | idea paragraph | the post's lede, 2–4 sentences: the problem, the claim, how it works | A newcomer understands the idea from this alone. No examples, numbers or names: those are the points. |
 | point (`- `) | **situation → what was done or argued → how it went**, 1–2 plain sentences + reference | **One point per brief per idea**, merging what serves the same argument; a second only for something unrelated. Lead with the situation (the product, company or setting), never a person's name. The outcome stays implicit: no "Result:" label. |

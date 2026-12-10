@@ -2,7 +2,7 @@
 type: topic
 updated: 2026-12-10
 ---
-# Product and platform bets
+# What People Really Pay For
 
 What is a product really selling, and does anyone want it? Free tiers, rented services and agent
 platforms each look like one thing and earn from another; these posts find where the money and the

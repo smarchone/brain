@@ -2,7 +2,7 @@
 type: topic
 updated: 2026-12-10
 ---
-# Building with agents
+# A Workforce That Forgets
 
 How do I get real work out of agents? They work fast but forget between sessions, drift on their own
 output and break silently. Keep the judgment theirs and everything else fixed: code for the steps,
