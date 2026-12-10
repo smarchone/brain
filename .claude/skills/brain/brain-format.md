@@ -1,0 +1,108 @@
+# Brain format
+
+The brain is what your saves and conversations add up to: **topic › idea › point**. It reads as plain
+markdown in Obsidian and renders to a local page. What each refresh added lives in `runs/`, one file
+per refresh, in the same terms.
+
+```
+brief ──1:n── point ──n:1── idea ──n:1── topic        brief ↔ idea is many-to-many, through points
+```
+
+Clippings and convos share one brain and one point shape. A clipping can sit beside a convo under the
+same idea; that cross-linking is the point of the brain.
+
+## References
+
+Every point ends with one reference: the brief's file name (Obsidian resolves it) and a short label.
+
+```
+([[convo-2026-09-27-evals-mental-models|evals mental models]])
+```
+
+The label is a few words naming the source (a product, a talk, a topic), not a date. Reuse the label
+the topic files already use for that brief.
+
+## brain/topics/<topic-slug>.md
+
+```md
+---
+type: topic
+updated: 2026-12-09
+---
+# Trusting agent output
+
+Agents produce more than anyone can review. These ideas move trust away from the producer: plain code
+gathers the data, a small independent checker decides what passes, and people own the definition of
+correct.
+
+## Check agent output with something independent of the agent
+
+An agent's own confidence, a model grader and tests written by the same agent share its blind spots.
+The idea: gate output on a check that is independent of whoever produced it, and small enough to
+trust and rerun.
+
+- For agent evals, the answer key is the end state of a replayable environment rather than a stored answer, and requiring every one of k tries to pass exposes agents that a best-of-k score flatters. ([[convo-2026-09-27-evals-mental-models|evals mental models]])
+- Against: <a point that pushes back, same shape> ([[<brief>|<label>]])
+
+See also: Let a script collect the data; the model only makes the call
+```
+
+| part | shape | rule |
+|---|---|---|
+| **topic** (`#`, one file) | an area you'd browse, 1–4 words, then a 2–3 sentence intro | 3–10 ideas each; 4–8 topics in all |
+| **idea** (`##`) | a plain sentence saying what to do, about 12 words at most | A newcomer understands it without the paragraph. No coined terms ("per-unit kernel", "merge-must-beat-main"). A claim can be **for or against** it. |
+| idea paragraph | 2–4 sentences: the problem it answers and how it works | No examples, numbers or names: those are the points. |
+| point (`- `) | **situation → what was done or argued → how it went**, 1–2 plain sentences + reference | **One point per brief per idea**, merging what serves the same argument; a second only for something unrelated. Lead with the situation (the product, company or setting), never a person's name. The outcome stays implicit: no "Result:" label. |
+| `(yours)` | before the reference | Only on a point that is your own idea or frame (from a convo). Everything else is unmarked. |
+| `- Against:` | a point that pushes back, same shape | Always its own point. |
+| `See also:` | other idea names, ` · `-separated | Optional. Use the exact idea names. |
+
+- **One home per claim.** Each claim in a brief feeds at most one idea; a claim that fits none stays in its brief.
+- **An idea can start from one brief.** It grows when another brief adds a view.
+- **Same idea = same mechanism**, not the same subject. "A script collects, the model decides" and
+  "the model proposes, rules decide" are both about trusting output, but they are different ideas.
+- **Idea names are stable.** Rename only in a full refresh. A delta reads a renamed idea as new.
+- Plain words. Write for someone who hasn't read the source.
+- Not stored: counts, dates, status. The page derives them.
+
+## brain/brain.md
+
+`name:` and `stance:` (one sentence: what the whole brain says). Update the stance only when it no
+longer holds.
+
+## brain/index.md (generated)
+
+`brain.py render` writes it from the topic files: the stance, then every topic with its intro and
+every idea with its paragraph and brief count. Read it before placing new points. **Never edit it.**
+
+## brain/runs/<date>.md (the delta, generated)
+
+`brain.py delta` writes it by diffing `topics/` against the last snapshot (`.base/`):
+
+```md
+## 2026-12-09 · 10 new briefs
+
+briefs: [[<brief>|<label>]] · …
+
+summary:
+- <2-4 bullets: what this run changed in the brain>
+
+### <Topic>
+
+#### <idea> · new idea
+<its paragraph>
+
+- <the new points>
+
+#### <idea> · pushback
+- Against: <the new point>
+
+#### <idea> · +2 briefs, now 4
+- <the new points>
+```
+
+- **summary** is the one hand-written part: replace the `TODO` bullet with 2–4 plain bullets, one per
+  change in understanding (a new idea, first evidence, pushback), drawn only from the points below.
+  Quote idea names exactly. `render` warns while a summary says TODO.
+- A point counts as new when its brief wasn't cited under that idea before, so rewording a point
+  isn't news.
