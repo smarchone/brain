@@ -212,7 +212,6 @@ a.post h3{display:flex;justify-content:space-between;align-items:baseline;gap:16
 a.post p{position:relative;margin:0 0 12px;color:var(--dim);font-size:14.5px;line-height:1.6}
 .pbody{min-width:0}.pmeta{flex:none;display:inline-flex;align-items:center;gap:6px;font:400 11.5px var(--mono);letter-spacing:0;color:var(--faint);white-space:nowrap}
 .dots{display:inline-flex;gap:3px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--accent);opacity:.75}
-.ptag{font:600 10px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--warn);border:1px solid currentColor;border-radius:4px;padding:0 5px;opacity:.8}
 @media (max-width:760px){.posts{margin-left:0}a.post{grid-template-columns:2.4rem minmax(0,1fr);gap:10px}.pno{font-size:24px}}
 span.by a.eb{color:var(--faint);margin-left:2px}span.by a.eb:hover,span.by a.eb.cur{color:var(--accent);text-decoration:none}
 
@@ -794,15 +793,14 @@ def hook(s: str) -> str:
 
 
 def render_topic(t: dict, briefs: dict) -> str:
-    """A blog index: numbered posts, each a claim title, its hook, brief dots and a contested tag."""
+    """A blog index: numbered posts, each a claim title, its hook and brief dots."""
     rows, allb = [], set()
     for k, i in enumerate(t["items"], 1):
         vs = [v for v in talks_of(i) if v in briefs]
         allb.update(vs)
         n = len(vs)
         dots = "<span class=dots title='" + plural(n, "brief") + "'>" + "<i></i>" * min(n, 9) + "</span>"
-        tag = "<span class=ptag>contested</span>" if any(c["kind"] == "ten" for c in i["claims"]) else ""
-        rows.append(f"<a class=post href='#{anchor(i['head'])}'><span class=pno>{k:02d}</span><div class=pbody><h3><span>{inline(i['head'])}</span><span class=pmeta>{tag}{dots}{plural(n, 'brief')}</span></h3>"
+        rows.append(f"<a class=post href='#{anchor(i['head'])}'><span class=pno>{k:02d}</span><div class=pbody><h3><span>{inline(i['head'])}</span><span class=pmeta>{dots}{plural(n, 'brief')}</span></h3>"
                     f"<p>{inline(hook(i['def']))}</p></div></a>")
     kick = f"{plural(len(t['items']), 'post')} · {plural(len(allb), 'brief')}"
     return (f"<section class=view id='{tslug(t['name'])}'><div class=tkick>{kick}</div>"
