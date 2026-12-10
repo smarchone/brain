@@ -7,8 +7,8 @@ generated: brain.py render (from topics/*.md); edit the topic files, not this on
 
 What I keep learning across agents, systems, products and learning itself
 
-## Where the Agent Lives
-[[brain/topics/where-agents-run|Where the Agent Lives →]]
+## Agent Runtime
+[[brain/topics/where-agents-run|Agent Runtime →]]
 
 Where should an agent live, and what should it cost? An agent waits far more than it computes, so the bill is set by what each instance carries and where its state lives, not by compute.
 
@@ -24,8 +24,8 @@ A runtime that only runs when a request arrives can answer, but it can't follow 
 ### Whoever builds the prompt reads it and pays
 A chat app with a system prompt and skills has to assemble the full prompt somewhere on every turn. Whoever assembles it can read every hidden instruction and is billed for the call, so choose that place on purpose; the other side can hold just the conversation. _(2 briefs)_
 
-## What People Really Pay For
-[[brain/topics/product-bets|What People Really Pay For →]]
+## Product Strategy
+[[brain/topics/product-bets|Product Strategy →]]
 
 What is a product really selling, and does anyone want it? Free tiers, rented services and agent platforms each look like one thing and earn from another; these posts find where the money and the dependence actually land.
 
@@ -47,8 +47,8 @@ A system that only records customers leaves people to do the chasing and reporti
 ### Demand shows when people come back unasked
 Early prototypes collect polite praise and feature requests that say little about real pull. Test the smallest version of the core experience and watch one thing: whether people return, or ask for another round, without being prompted. _(1 brief)_
 
-## A Workforce That Forgets
-[[brain/topics/building-with-agents|A Workforce That Forgets →]]
+## Agent Orchestration
+[[brain/topics/building-with-agents|Agent Orchestration →]]
 
 How do I get real work out of agents? They work fast but forget between sessions, drift on their own output and break silently. Keep the judgment theirs and everything else fixed: code for the steps, written decisions for the direction, a clock on every handoff.
 
@@ -64,8 +64,8 @@ Agents forget between sessions and drift when they feed on their own output, so 
 ### Your scaffolding expires with the next model
 Pipelines and workarounds built around a model's weaknesses turn into dead weight when the next model lands. Expect that scaffolding to be thrown away every few months, and put the effort into the core that gets stronger as models do. _(1 brief)_
 
-## Who Checks the Agent
-[[brain/topics/trusting-agent-output|Who Checks the Agent →]]
+## Verification
+[[brain/topics/trusting-agent-output|Verification →]]
 
 How do I know agent work is right? Agents produce more than anyone can review, so trust has to move away from the producer: an independent check decides what passes, real failures become permanent checks, and people own the definition of correct.
 
@@ -84,8 +84,8 @@ A failure fixed once leaves nothing behind to stop it coming back, and invented 
 ### Tool calls must match what the user asked
 Allow-lists fail for agents because the risk sits in the arguments: a hijacked agent calls tools it is allowed to call, with the wrong intent. Put a gateway in the path of every tool call that compares the call with the user's request, and record the agent as acting for that user. _(1 brief)_
 
-## What the Agent Knows
-[[brain/topics/context-for-agents|What the Agent Knows →]]
+## Context Engineering
+[[brain/topics/context-for-agents|Context Engineering →]]
 
 What should an agent know, and who decides it's true? Every team has the same models; what differs is the context. These posts are about where that context lives, what gets promoted into it, and who defines what the data means.
 
@@ -101,8 +101,8 @@ Raw session logs are mostly noise, and indexing them keeps superseded designs al
 ### Data means what the decision needs
 A schema fixed ahead of time bakes in one decision's reading of the data, and agents fill every gap with their own assumptions. Derive the fields and their meaning when a decision is made, from the question and the sources, then cache that definition with its evidence for the next decision of the same kind. _(1 brief)_
 
-## Learning Out Loud
-[[brain/topics/learning-faster|Learning Out Loud →]]
+## Learning
+[[brain/topics/learning-faster|Learning →]]
 
 How do I understand something new quickly and make it stick? Concrete cases over abstract summaries, practice on simulated situations, and saying my own read out loud to have it corrected.
 
@@ -115,8 +115,8 @@ Abstract descriptions of a product blur together and don't stick. Learn from a h
 ### Practice judgment on simulations, not production
 Skills used under stress, such as running an incident, fade without practice, and practicing on live systems is costly and risky. Train on simulated situations that react to what the learner does, with the same tools they'd use for real, and score the behaviors that matter, not just the outcome. _(1 brief)_
 
-## Simple Systems at Scale
-[[brain/topics/system-design|Simple Systems at Scale →]]
+## System Design
+[[brain/topics/system-design|System Design →]]
 
 How do I design a system that stays simple as it grows? Lessons from everyday systems (live counts, bookings, games, content pipelines): split the fast number from the exact one, give one owner only the steps that must be undone, and keep the engine fixed while the data changes.
 

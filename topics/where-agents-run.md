@@ -2,7 +2,7 @@
 type: topic
 updated: 2026-12-10
 ---
-# Where the Agent Lives
+# Agent Runtime
 
 Where should an agent live, and what should it cost? An agent waits far more than it computes, so the
 bill is set by what each instance carries and where its state lives, not by compute.

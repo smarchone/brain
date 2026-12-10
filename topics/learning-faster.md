@@ -2,7 +2,7 @@
 type: topic
 updated: 2026-12-10
 ---
-# Learning Out Loud
+# Learning
 
 How do I understand something new quickly and make it stick? Concrete cases over abstract summaries,
 practice on simulated situations, and saying my own read out loud to have it corrected.
