@@ -8,7 +8,7 @@ brief adds a point under an idea; ideas sit in topics. Every refresh records wha
 steps instead of a pile of notes.
 
 Read it: open [`index.md`](index.md) (the whole brain in one file), or `docs/brain.html` in a browser
-for the page: it opens on the newest weekly refresher, then a Latest map of where new briefs landed, every topic and idea, and each brief in a side
+for the page: it opens on the newest week (an All · Week toggle scopes everything by reading date), then a Latest map of where new briefs landed, every topic and idea, and each brief in a side
 panel. It works straight from `file://`.
 
 ## Layout
@@ -17,7 +17,7 @@ panel. It works straight from `file://`.
 briefs/      one brief per source: questions, context, aha, learnings
 topics/      the brain: each `## ` is an idea, each `- ` one brief's point (the only hand-edited source)
 runs/        what each refresh added, with a short summary
-weekly/      a short refresher of each week's reading, with what to reopen
+weekly/      a short summary of each week's reading, with what to reopen
 index.md     generated: every topic and idea
 briefs.md    generated: every brief, newest added first
 docs/        generated: the rendered page

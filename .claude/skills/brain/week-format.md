@@ -1,8 +1,8 @@
-# Weekly format · `weekly/<Sunday's date>.md`
+# Weekly summary · `weekly/<Sunday's date>.md`
 
-A refresher of what the reader read that week, for a weekly sit-down. They already read the sources
-once; the job is to bring the useful parts back fast and point to what's worth reopening. The reference
-example is `weekly/2026-12-27.md`: match its shape and tone.
+The page's Week toggle already filters the brain to what was read in a week. This file is only the part a
+filter can't produce: what the week added up to, shown above the filtered topics. The reference example is
+`weekly/2026-12-27.md`. (The `-catch-up` posts are older and longer; don't copy them.)
 
 ```md
 ---
@@ -10,34 +10,15 @@ type: weekly
 date: <Sunday, YYYY-MM-DD>
 week: <Monday> to <Sunday>
 ---
-# Week of <Mon D>–<D>: what you read
+<3–6 sentences: the few things the week's sources add up to, the most useful first>
 
-<N> sources, mostly about <subject>. The headings are the takeaways. Stop there if one is already familiar.
-
-## 1. <the takeaway, as a plain sentence>
-
-<what was found, with the numbers that prove it; then what to do about it, if anything>
-
-**Reopen:** [[<source path>|<short name>]], <section, timestamp or what to look for>
-
-## Where sources disagreed
-- **<the question>** <the usual answer>. <who says otherwise, and their evidence>
-
-## If you only reopen one
-[[<source path>|<title>]]
-<one or two sentences on why this one>
+**Reopen:** [[<source path>|<title>]], <section or timestamp>. <why this one>
 ```
 
 ## Rules
 
-- **Don't waste attention.** 500–800 words, at most 7 takeaways, most useful first. A quiet week is
-  shorter; never pad. Leave out what doesn't matter instead of listing every source.
-- **Headings carry it.** Reading only the headings must give the week. Each is a full claim, not a label.
-- **Plain words.** No metaphors, scene-setting, teasers, coined names or closing questions. Say what
-  happened, who found it and the number. Explain a term in a few words or don't use it.
-- **Group by takeaway, not by source.** Cover the breadth of the week, not one theme.
-- **One Reopen per takeaway,** linking the original clipping or convo (the brief's `cite:`), not the
-  brief. Open the source to name the exact section or timestamp when it has one.
-- **Honest evidence.** Attribute self-reported numbers ("says it grew to"), and say when something is
-  one run, one small test or an estimate. Check the numbers you use against the original source.
-- **Disagreements** only when real; drop the section if there are none.
+- **Under 150 words.** No heading and no list of sources: the page shows both.
+- **Say what was found,** not what the sources are about. One number at most per claim.
+- **Plain words.** No metaphors, scene-setting, teasers, coined names or closing questions.
+- **Honest evidence.** Say when a claim is one run, one small test or an estimate. Check every number, and
+  the section or timestamp in Reopen, in the original source.
