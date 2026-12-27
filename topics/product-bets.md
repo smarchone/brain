@@ -1,6 +1,6 @@
 ---
 type: topic
-updated: 2026-12-27
+updated: 2026-12-28
 ---
 # Product Strategy
 
@@ -40,6 +40,7 @@ of those it takes off your hands.
 - **Docker Agent:** runs any agent from a YAML file, solving the harness once. Hosting, auth, state, logs, cost and evals stay yours: it makes shipping an agent cheaper, not running one. ([[convo-2026-10-11-docker-agent-runtime-for-simple-agents|Docker Agent]])
 - **Leaving LangChain:** the frameworks are easy to drop, while years of recorded runs are painful to move. The lock-in is history, not code. ([[convo-2026-12-25-langchain-360-free-tools-paid-control-room|LangChain]])
 - **LangChain's paid layer:** it kept moving down, from traces to hosting to its own trace database. Each step followed what agents outgrew. ([[convo-2026-12-25-langchain-evolution-free-layer-thins|LangChain evolution]])
+- **LangSmith:** beyond the loop, a persistent agent needs durable runs, schedules, sandboxes, memory, traces and a kill switch. That list is what LangChain sells. ([[clip-how-to-build-persistent-agents-with-langsmith|persistent agents]])
 
 ## Rent the service, own the data
 
@@ -59,6 +60,9 @@ assignments and nudges done, so judge a tool by what it does with its records.
 - **Agency CRM:** most people asking for "a CRM" want leads chased, not software. Taskade drafts follow-ups on day one; HubSpot Free paywalls the chasing; Lovable ships a pipeline UI that still has to be built out. ([[convo-2026-12-05-taskade-vs-lovable-rented-running-operation-vs-o|Taskade vs Lovable]])
 - **Perplexity:** it pitches finished work, not better AI, and over half its revenue is usage-based. The weak spot: it sells outcomes but bills for effort, so users can't predict the cost. ([[convo-2026-12-16-perplexity-360-rented-brain-owned-stack|Perplexity]])
 - Against: **The record is the hard part to replace.** Databricks can take Salesforce's analytics, but not easily its rules, approvals and history of what was agreed. Watch where the agent's write lands. ([[convo-2026-12-24-salesforce-customer-state-machine|Salesforce]])
+- **Bustem:** about 30 brands tried its tool and none really used it. Selling the result, fake listings removed, grew to a claimed $600K a month. ([[clip-y-combinator-just-killed-the-app-economy-sell-this-instead|AI-native agencies]])
+- **Open-source services:** the software is free, so a small business pays for someone to run it and own the result, like no more missed calls. ([[clip-i-investigated-43-open-source-github-repos-that-print|selling open source]])
+- **Voice agents:** 56% of 70 million tracked business calls reached a person. The good ideas end with a booking in a calendar, not a transcript. ([[clip-voice-ai-is-getting-too-good|voice AI business]])
 
 ## Demand shows when people come back unasked
 
@@ -82,3 +86,25 @@ and watch one thing: do people come back without being asked?
 - **Perplexity:** by its CEO's account Claude Opus does 60–70% of its agent work, while Anthropic sells a competing worker. Neutrality, search depth and ready-made roles are its edge, and none is a deep moat. ([[convo-2026-12-16-perplexity-360-rented-brain-owned-stack|Perplexity]])
 - **LangChain:** its bet is that companies keep using more than one model. It loses wherever one model maker's own kit is enough. ([[convo-2026-12-25-langchain-360-free-tools-paid-control-room|LangChain]])
 - **Session memory:** harness vendors are building memory inside their own walls. The defensible ground is teams that use several coding agents and need one governed layer across them. ([[convo-2026-12-12-agent-memory-is-context-in-keep-out-over-one-sub|agent memory]])
+
+## Latency is the product in live software
+
+**In a conversation, a short delay changes how the whole thing feels.** Measure every stage, and trade other things for speed on purpose.
+
+- **Tolan:** when replies drifted from 2 to 2.5 seconds, nearly every metric fell. It still spends 60 ms on better turn-taking, because interrupting people is worse. ([[clip-tolan-voice-first-ai-companion-paula-dozsa-tolan|Tolan]])
+- **OpenAI Skydive:** the live experience is what sets it apart. The model is unchanged; replacing screenshots with a stream made it 17x faster. It also bills through silence. (yours) ([[clip-openai-skydive-works|OpenAI Skydive]])
+
+## Accountability is what AI can't sell
+
+**A tool can do the work but can't answer for it.** Buyers and employers keep paying for whoever carries the consequences, and that person is also what limits the margin.
+
+- **AI-native agencies:** clients pay partly for someone to blame. The same people hold margins near 30–40%, against 70–85% for software. ([[clip-y-combinator-just-killed-the-app-economy-sell-this-instead|AI-native agencies]])
+- **Developers:** nobody can fire the model when it corrupts customer data. Knowing what breaks, and owning it, is the job that's left. ([[clip-ai-writes-your-code-now-what-are-you-for|what developers are for]])
+- **Agent insurance:** companies hold back for fear of what an agent might promise. The speaker expects insurance for that risk, as with driving and medicine. ([[clip-2027-predictions|2027 predictions]])
+
+## Open the sale with their own failure
+
+**A cold pitch asks for trust; proof earns it.** Test the prospect's own business first, then send what you found or a finished sample.
+
+- **Voice agents:** run a missed-call audit and show a business how many callers it loses. The result is the pitch. ([[clip-voice-ai-is-getting-too-good|voice AI business]])
+- **Small-business services:** call after hours and send them their own voicemail, or fill in their form and time the reply. A job ad for the task shows who already pays for it. ([[clip-i-investigated-43-open-source-github-repos-that-print|selling open source]])

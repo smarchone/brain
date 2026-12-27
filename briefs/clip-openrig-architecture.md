@@ -4,6 +4,7 @@ source: clipping
 title: "Openrig Architecture"
 date: 2026-12-19
 cite: "[[Clippings/Openrig Architecture]]"
+covers: ["[[Clippings/You said rig is a peer2peerorg mesh...worflow is...]]"]
 url: https://gemini.google.com/app/d9f9386c44e9a4e0?hl=en-GB
 labels: [clippings]
 ---

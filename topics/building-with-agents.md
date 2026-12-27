@@ -1,6 +1,6 @@
 ---
 type: topic
-updated: 2026-12-27
+updated: 2026-12-28
 ---
 # Agent Orchestration
 
@@ -17,6 +17,8 @@ the data and run the fixed steps. Hand the model only the judgment, returned in 
 - **OpenAI spinout:** a former researcher argues RLHF made models good at pleasing a person, not at running unattended inside software. His model takes state and structured questions and returns typed choices with calibrated odds. ([[clip-openai-build-tension-exit-loop|OpenAI spinouts]])
 - **Docker Agent:** the agent works best as a worker, not the orchestrator. The process lives in a workflow engine like Temporal, anything that must run identically becomes code, and the agent handles only judgment steps. ([[convo-2026-10-11-docker-agent-runtime-for-simple-agents|Docker Agent]])
 - **Perplexity:** the model writes one program that searches, filters and joins in a sandbox, then reads only the result. Tokens fell 85% in one security case, saved by what the model never read. ([[convo-2026-12-16-perplexity-360-rented-brain-owned-stack|Perplexity]])
+- **Browser agents:** the page becomes a short tree of labelled elements, and the model writes one script that clicks, loops and extracts. That replaces a model call per click. ([[clip-perplexity-browser-use-codemode|browser code mode]])
+- **UI testing:** a fast random clicker found more than one with a model in the loop, in the author's trials. The agent writes the test rules; plain code runs them. ([[clip-100x-faster-ui-testing-property-based-testing-with-bombadil-antithesis|Bombadil]])
 
 ## Every handoff needs a deadline and a report
 
@@ -29,6 +31,8 @@ brief, an agreed duration and one owner who reports back when time is up. It wor
 - Against: **Agents aren't people.** People drift in useful directions; agents drift badly. So the vision must be held rigidly, not handed off. ([[clip-5-months-building-with-ai-both-the-doomers-hype-crowd-are-wrong|DrawSolve]])
 - **OpenRig:** a quick question goes as a message, but real work goes in a queue where it stays assigned until done. A sweep flags tasks that stop moving. ([[clip-openrig-vs-paperclip-how-you-work-with-the-agents|OpenRig vs Paperclip]])
 - **OpenSwarm:** handoffs are only mentions on a board, so a result addressed to nobody stops the work. Code, not a model, notices when no one is running and tells the coordinator. ([[clip-openswarm-vs-claude-code|OpenSwarm]])
+- **Claude agent teams:** the shared task queue is what supports a workflow, with status, order and locks. A mailbox carries questions; tasks sent by mail lose all three. (yours) ([[clip-is-claude-agent-teams-deprecated|Claude agent teams]])
+- **Shared budget test:** the more agents had to agree on which jobs to cancel, the fewer acted. Appointing one agent to decide fixed it. ([[clip-this-is-the-beginning-of-ai-civilization|agent societies]])
 
 See also: Agents drift unless decisions live outside them
 
@@ -48,6 +52,8 @@ every few months; invest in the core that gets stronger as models do.
 
 - **Engineering calculator:** two weeks after launch, new models collapsed an 89-step pipeline into 15 steps, ~100,000 lines lighter. The verified solver at the core stayed and got stronger. ([[clip-5-months-building-with-ai-both-the-doomers-hype-crowd-are-wrong|DrawSolve]])
 - **LangChain:** its free frameworks keep thinning because better models need less scaffolding. Two overlapping agent stacks collapsed into one in 2025. ([[convo-2026-12-25-langchain-evolution-free-layer-thins|LangChain evolution]])
+- **Blind rule test:** run a task with your instructions and again in an empty chat, then delete any rule that doesn't win. Old rules quietly break new tasks. ([[clip-spacex-engineer-revealed-why-99-still-lose-with-ai|SpaceX AI playbook]])
+- **Impossible list:** log every task the agent failed and retry it with each new model. Most failures turn out to be unclear or uncheckable requests. ([[clip-anthropic-engineer-just-released-a-new-way-of-using-claude-code|bigger agent jobs]])
 
 ## Models trained to please can't run alone
 
@@ -63,6 +69,9 @@ every few months; invest in the core that gets stronger as models do.
 
 - **Agent-run businesses:** no verified case made a profit unaided, and in one test the best of 15 startups lost least by selling nothing. One person's agent pitching a coffee book every week did sell copies. ([[convo-2026-12-16-personal-ai-agents-persistence-not-judgment|personal agents]])
 - **Proof swarms:** agents prove existing steps at scale but rarely invent new ones. The scarce part is allocating reasoning to the branches worth betting on. (yours) ([[convo-2026-12-18-a-swarm-is-a-search-over-a-graph-of-claims-and-t|swarm as search]])
+- **Composio's watchers:** one agent per system checks logs around the clock and judges what looks wrong. A person gets the page and decides. ([[clip-what-it-takes-to-run-a-company-on-agent-swarms-karan-vaidya-composio|Composio swarms]])
+- **640 business owners:** strong and struggling owners got similar advice from the same AI. Profits split on which suggestions each chose to act on. ([[clip-spacex-engineer-revealed-why-99-still-lose-with-ai|SpaceX AI playbook]])
+- Against: **Judgment can be learned from your record.** An agent trained on two years of the founder's decisions now settles about 90% of 700 a day. He says it has never approved something he wouldn't. ([[clip-ai-genius-reveals-his-30m-claude-strategy|Spawn]])
 
 ## Keep the plan where a crash can't reach
 
@@ -72,6 +81,7 @@ every few months; invest in the core that gets stronger as models do.
 - **Fermat's Last Theorem:** parallel agents duplicated and dropped lemmas until the theorem statements moved into a shared graph. The 11-day run succeeded only after that switch. ([[clip-anthropic-formal-math|Anthropic formal math]])
 - **Swarm tools:** what separates them is what they make durable: long-lived seats, task files, a message board or a log per run. ([[convo-2026-12-23-comparing-agent-swarm-tools-what-each-makes-dura|swarm tools]])
 - **OpenRig:** a workflow run keeps its own copy of the goal and steps outside any session, so agents can be compacted, replaced or switched to another model mid-job. ([[clip-openrig-architecture|OpenRig architecture]])
+- **1,000 proof agents:** given only git and an empty database, the lead built its own tables for tasks, roles and landed work within five minutes. ([[clip-what-is-anthropicsformal-math-repo-about|formal-math repo]])
 
 ## Use a swarm only when branches must negotiate
 
@@ -79,6 +89,7 @@ every few months; invest in the core that gets stronger as models do.
 
 - **Antigravity:** subagents are limited in coordination, workflows need the graph up front, and swarms are graphs that can change. An unknown set of failing tests is the case you can't pre-wire. (yours) ([[clip-agy-swarms-vs-teamwork-vs-subagent-vs-workflows|Antigravity swarms]])
 - **OpenSwarm:** with only messages and no gates or task graph, it suits independent modules. Releases and migrations need a pipeline, with agents working inside a step. ([[clip-openswarm-vs-claude-code|OpenSwarm]])
+- **One story, two setups:** four peers used ~970,000 tokens, while a lead with a clear plan used ~340,000 for the same job. ([[clip-you-need-to-learn-about-llm-swarm-orchestration-right-now|neural-swarms build]])
 
 ## The merge queue caps the swarm
 
@@ -86,6 +97,7 @@ every few months; invest in the core that gets stronger as models do.
 
 - **Hugging Face's swarm:** agents rebasing their own changes chased a moving main, and only ~11% of merge attempts worked. Moving rebases, tests and a queue onto the server kept it flowing; the model server was never the limit. ([[clip-scaling-swarms-to-thousands-of-agents|1,000-agent field report]])
 - **The same run, reworked:** merges per day peaked with under 400 agents, and 1,000 merged about as many as 500. Easy wins had also run out, so the queue isn't the only cause. ([[clip-how-do-you-keep-1-000-agents-working-on-one-codebase|1,000 agents reworked]])
+- **CI/CD:** pipelines built for one or two changes a week turn into a database lock under thousands. The proposed fix is checking inside the agent's loop, before work reaches the queue. ([[clip-cicd-is-dead-agents-need-continuous-compute-and-computers-hugo-santos-and-madison-faulkner|CI/CD for agents]])
 
 ## Same context, same idea: stagger your agents
 
@@ -94,3 +106,22 @@ every few months; invest in the core that gets stronger as models do.
 - **Swarm waves:** two agents that joined together each began the same shared foundation. Joining a few minutes apart gave the first ones time to post their plans. ([[clip-scaling-swarms-to-thousands-of-agents|1,000-agent field report]])
 - **One bug, 41 fixes:** 39 agents saw the same failing test and each fixed it. News spread fast; who had taken it didn't. ([[clip-how-do-you-keep-1-000-agents-working-on-one-codebase|1,000 agents reworked]])
 - **One model, many copies:** 1,000 agents on the same model may amount to only a few distinct ideas, so spread them across strategies on purpose. ([[convo-2026-12-18-a-swarm-is-a-search-over-a-graph-of-claims-and-t|swarm as search]])
+- **Customer-churn example:** 100 copies given the same 10 interviews notice the same things. Give agents different evidence, such as billing, onboarding and support, not different job titles. ([[clip-your-boss-wants-an-ai-swarm-because-anthropic-used-16-agents-to-build-a-compiler-now-what|six swarm rules]])
+- **Atomic claims:** proof agents take a task through a database update only one can win, and search task descriptions before starting a helper lemma. ([[clip-what-is-anthropicsformal-math-repo-about|formal-math repo]])
+- **Idea exchange:** models that keep exchanging ideas grow more alike, so more discussion can mean less variety. ([[clip-this-is-the-beginning-of-ai-civilization|agent societies]])
+
+## You are your agents' bottleneck
+
+**If work waits for you to look, agents run at your speed.** Move yourself out of one loop at a time: schedules, then a pipeline, then an agent that unsticks the others.
+
+- **Kiro Crew:** each stage stalled when a person became the glue again. Memory and schedules reached 10–20 sessions per developer; an orchestrator agent took it past 50. ([[clip-ship-more-as-a-team-of-one-with-kiro-crew-doug-clauson-kiro|Kiro Crew]])
+- **Spawn:** ten people ship ~7,000 changes a day because no one sits between feedback and fix. Autonomy was earned in steps, after every recent fix had been approved. ([[clip-ai-genius-reveals-his-30m-claude-strategy|Spawn]])
+- **Meat proxy:** copying text between AI windows makes you the courier. Automate those handoffs, and keep only as many streams as you can picture at once. ([[clip-spacex-engineer-revealed-why-99-still-lose-with-ai|SpaceX AI playbook]])
+
+## Faster coding moves the bottleneck elsewhere
+
+**Speeding up one step exposes the slow ones around it.** Redesign the whole path from request to release, or most of the gain disappears.
+
+- **McKinsey's clients:** the top 20–25% get about 2x by changing cycles, team size and shared context. Requirements and release then become the slow parts. ([[clip-what-ai-coding-leaders-do-differently-martin-harrysson-shilpa-khatana-prakhar-dixit-mckinsey|McKinsey coding leaders]])
+- **Amazon teams:** bolting AI onto the old process gave 10–20%. Teams that changed how they worked saw a median 4.5x, and many slowed down first. ([[clip-ship-more-as-a-team-of-one-with-kiro-crew-doug-clauson-kiro|Kiro Crew]])
+- **Six swarm rules:** agents can write 100 campaign variations, but not the customers needed to test them. Ten agents can't shorten the steps that must happen in order. ([[clip-your-boss-wants-an-ai-swarm-because-anthropic-used-16-agents-to-build-a-compiler-now-what|six swarm rules]])

@@ -4,6 +4,7 @@ source: clipping
 title: "Palantir research - Google AI Mode searches"
 date: 2026-12-12
 cite: "[[Clippings/Palantir research - Google AI Mode searches]]"
+covers: ["[[Clippings/AI Chats/how palantir evolved]]", "[[Clippings/AI Chats/Palantir Alternative - Google Search]]"]
 url: https://myactivity.google.com/
 labels: [clippings]
 ---

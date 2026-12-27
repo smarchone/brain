@@ -56,10 +56,12 @@ S="python3 $B/brain.py"          # plain python3, no dependencies
 | source | files | brief name |
 |---|---|---|
 | golden convos | `golden-convo/<YYYY-MM>/<id>.md` (distilled); also read the transcript frontmatter at `../golden-convo/convo/<YYYY-MM>/<id>.md` for `why` and `golden_turns` | `convo-<id>.md` |
-| clippings | `Clippings/*.md` (frontmatter: title, source url, author) | `clip-<slug of the filename>.md` |
+| clippings | `Clippings/**/*.md`, subfolders included (`AI Chats/`, `youtube/`, any new one); frontmatter: title, source url, author | `clip-<slug of the filename>.md` |
 
-A source is **new to the brain** when `$B/briefs/` has no brief for it and it is not labeled
-`private` (check the distilled file's `labels:`). Then:
+A source is **new to the brain** when no brief in `$B/briefs/` names it in `cite:` or `covers:` and it
+is not labeled `private` (check the distilled file's `labels:`). A source that repeats one already
+briefed (the same chat saved twice, or chats already joined into a golden convo) gets no brief of its
+own: add its path to that brief's `covers:`, so one source never counts as two. Otherwise:
 - `wiki2/briefs/` has one (older format) → **convert** it: same file name, reshaped per
   brief-format.md (Questions first, STAR → Context, drop Highlights, Open, `threads:` and the
   `(theirs)`/`(agent)` marks, rank Aha and Learnings and keep 8 each). Open the source only to write

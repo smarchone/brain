@@ -4,6 +4,7 @@ source: clipping
 title: "if mcp servers are remote tool servers, why is it named model context protocol ?"
 date: 2026-12-15
 cite: "[[Clippings/if mcp servers are remote tool servers, why is it named model context protocol ?]]"
+covers: ["[[Clippings/AI Chats/Model Context Protocol Explanation]]"]
 url: https://www.google.com/search?q=if+mcp+servers+are+remote+tool+servers%2C+why+is+it+named+model+context+protocol+%3F&oq=if+mcp+servers+are+remote+tool+servers%2C+why+is+it+named+model+context+protocol+%3F
 labels: [clippings]
 ---

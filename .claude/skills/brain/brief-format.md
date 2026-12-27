@@ -13,6 +13,7 @@ source: convo                     # convo | clipping
 title: <the source's title>
 date: <YYYY-MM-DD>
 cite: "[[golden-convo/2026-12/<id>]]"
+covers: ["[[<path of another file with the same content>]]"]   # optional: repeats this brief stands for
 url: <clipping source url; omit for convos>
 labels: [<convo labels, or clipping tags>]
 ---

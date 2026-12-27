@@ -4,6 +4,7 @@ source: convo
 title: "AI chips from wafer to H100e: ASML gates the leading edge, final training runs use under 10% of lab compute, and China splits work across Nvidia and Ascend"
 date: 2026-12-20
 cite: "[[golden-convo/2026-12/2026-12-20-ai-chip-supply-chain-wafers-to-h100e]]"
+covers: ["[[Clippings/AI Chats/sarvam trains models on shakti cloud ?]]", "[[Clippings/AI Chats/yotta Shakti Studio current nvidia stockpile]]", "[[Clippings/AI Chats/is b200 the best gpu]]", "[[Clippings/AI Chats/how many H100 does openai use to train its model]]", "[[Clippings/AI Chats/who sells silicon wafers for chip manufacturers]]"]
 labels: [platforms, competitive-analysis, geopolitics]
 ---
 # AI compute is mostly experiments and serving, and one Dutch company gates the leading edge

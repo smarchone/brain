@@ -1,6 +1,6 @@
 ---
 type: topic
-updated: 2026-12-27
+updated: 2026-12-28
 ---
 # Context Engineering
 
@@ -17,6 +17,7 @@ layer that already holds the definitions, and give the agent one entry point wit
 - **HeyBrain:** syncs Drive, Slack, Gmail, Notion and GitHub into one knowledge graph behind a single MCP endpoint, filtered by each source's permissions. Built and priced for teams. ([[clip-heybrain-vs-local-retro-for-project-brains|HeyBrain]])
 - **Palantir:** data stays in Databricks or the ERP, and one model of the business sits on top. People and agents both read and act through it, so permissions and audit live in one place. ([[convo-2026-12-12-palantir-semantic-control-plane|Palantir]])
 - **Fabric and Atlan:** both ground agents in shared business definitions instead of raw tables. Atlan keeps its context in queryable tables, so you can check what an agent knew yesterday. ([[clip-palantir-research-google-ai-mode-searches|ontology research]])
+- **Access isn't meaning:** a connector lets an agent run a query, but not know what an active customer is. Ask three agents and you can get three numbers. ([[clip-context-layers-compared-aws-context-nvidia-autoontology-databricks-devrev-cloudflare-codemode|context layers compared]])
 
 See also: Session logs are noise until you promote them
 
@@ -38,6 +39,8 @@ failure modes into a few files beside the work, and make promotion an explicit s
 - **Meko vs Atlan:** learned context (trusted after promotion) and governed context (trusted before use) are one promotion path from opposite ends. Skip the gate and one agent's mistake becomes everyone's belief. (yours) ([[convo-2026-10-11-meko-learned-vs-atlan-governed-context|Meko vs Atlan]])
 - **Coding sessions:** the why behind code is said in the session, then the session is discarded and only the diff survives. Treat sessions as evidence and extract the decisions; they're the most valuable part. (yours) ([[convo-2026-12-12-agent-memory-is-context-in-keep-out-over-one-sub|agent memory]])
 - **OpenRig and Paperclip:** both keep sessions or tickets, and neither keeps what a role learned. In Paperclip a human promotes approved lessons into versioned company docs. ([[clip-openrig-architecture|OpenRig architecture]])
+- **Spawn:** it recorded every meeting and message for two years before models could use them. Principles distilled from those decisions now guide its agents. ([[clip-ai-genius-reveals-his-30m-claude-strategy|Spawn]])
+- **Meko:** a personal fact stays with one user, and a project rule gets promoted to the team. Who may contribute and who may promote are separate permissions. ([[clip-designing-data-layers-for-agentic-ai-patterns-for-state-memory-and-coordination-at-scale|agent data layers]])
 
 ## Define data per decision, not up front
 
@@ -74,6 +77,7 @@ See also: Every caught failure should become a test
 **Loading tool schemas costs tokens on every turn.** If you own the agent's sandbox, give it a CLI and a short skill file. Use MCP when you cross into other users' accounts, shell-less apps or customers' systems.
 
 - **MCP vs CLI:** large MCP servers can load 10k–50k tokens before any work starts, while a CLI costs nothing until called and can filter output first. MCP's gain is per-user sign-in that keeps secrets out of the sandbox. (yours) ([[clip-if-mcp-servers-are-remote-tool-servers-why-is-it-named-model-context-protocol|MCP vs CLI]])
+- **Tool flood:** five ordinary MCP servers cost ~55,000 tokens before the first question. Cloudflare exposes 2,500+ endpoints in ~1,000 by letting the model write code instead. ([[clip-context-layers-compared-aws-context-nvidia-autoontology-databricks-devrev-cloudflare-codemode|context layers compared]])
 
 ## Better sources beat better search
 

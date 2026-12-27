@@ -1,6 +1,6 @@
 ---
 type: topic
-updated: 2026-12-27
+updated: 2026-12-28
 ---
 # AI Compute
 
@@ -26,3 +26,4 @@ updated: 2026-12-27
 
 - **Nvidia:** it backs buildings with up to $118B in guarantees, and a ready site can beat your place in the queue. Firms hoard power, sites and future orders, not idle chips. ([[convo-2026-12-20-nvidia-gpu-stockpile-who-owns-who-rents|GPU stockpile]])
 - **The chain above Nvidia:** ASML alone makes the EUV machines that leading-edge chips need, and multi-gigawatt sites take 2–4 years to build. China gets by with older tools at 20–40% yields. ([[convo-2026-12-20-ai-chip-supply-chain-wafers-to-h100e|AI chip supply chain]])
+- **Shakti Cloud:** Yotta already had powered data centers and its own cloud when Nvidia looked for Indian partners. The buildings came first; the 16,000 GPUs followed. ([[clip-sunil-gupta-shakti-cloud-the-backbone-of-india-s-ai-powered-gcc-ecosystem|Shakti Cloud]])

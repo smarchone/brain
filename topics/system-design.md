@@ -1,6 +1,6 @@
 ---
 type: topic
-updated: 2026-12-27
+updated: 2026-12-28
 ---
 # System Design
 
@@ -24,6 +24,7 @@ the hardest case, and make everything that varies data it reads.
 watch live; compute the exact figure later, in batch, for anything money depends on.
 
 - **Twitch viewer count:** heartbeats fold into small mergeable sketches, read by millions with ~1–2% error and up to a minute of lag. Creator payouts run on a separate batch job over the raw heartbeats. ([[convo-2026-08-27-twitch-viewer-count-heartbeat-aggregation|Twitch viewer count]])
+- Against: **One copy can serve both.** Databricks keeps a single copy in shared storage, with separate engines for transactions and analytics. Neither slows the other, by its own account. ([[clip-ltap-real-time-analytics-on-live-operational-data|Databricks LTAP]])
 
 ## Orchestrate only what you must undo
 

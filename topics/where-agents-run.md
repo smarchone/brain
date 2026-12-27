@@ -1,6 +1,6 @@
 ---
 type: topic
-updated: 2026-12-27
+updated: 2026-12-28
 ---
 # Agent Runtime
 
@@ -34,6 +34,7 @@ replays after a crash.
 - Against: **A hobby chat needs no home.** On Cloudflare, every cut removed a product until one stateless Worker was left; the browser holds the history. ([[convo-2026-11-13-cloudflare-hobby-agent-chat-stateless-worker-bro|Cloudflare hobby chat]])
 - **Grok Bot vs Perplexity:** a computer that stays signed in suits recurring chores; a sandbox wiped after each task suits one finished report. The lasting one is handier and riskier, since one confused bot can reach every login. ([[convo-2026-12-16-personal-ai-agents-persistence-not-judgment|personal agents]])
 - **LangChain:** agents that run for minutes or hours outlive an HTTP request. That forced a move from simple API serving to a managed runtime with saved checkpoints. ([[convo-2026-12-25-langchain-evolution-free-layer-thins|LangChain evolution]])
+- **Browser agents:** they need logins and page state that outlast one run. A saved profile skips sign-in; a full memory snapshot lets ten attempts start from the same step. ([[clip-modern-browser-infra|browser infrastructure]])
 
 See also: Agents must wake without a request
 
@@ -44,6 +45,8 @@ runtime by whether it can wake on its own, with a timer and its own state.
 
 - **Telegram Serverless:** no cron and no background worker, so a bot only reacts to a message or tap. It fits chat micro-apps, not scheduled digests. ([[clip-telegram-serverless-tldr|Telegram Serverless]])
 - **OpenSwarm:** it sits outside the coding CLI, so it can't wake the coordinator once that agent ends its turn. The coordinator hears back only while it is blocked waiting. ([[clip-openswarm-vs-claude-code|OpenSwarm]])
+- **Persistent agents:** they wake on events, on fixed schedules, or on schedules they set themselves. Booking its own next run is what turns an assistant into something proactive. ([[clip-how-to-build-persistent-agents-with-langsmith|persistent agents]])
+- **neural-swarms:** agents that polled "are you done?" every 15 seconds burned 700,000 tokens in one seat. A mailbox that wakes a sleeping agent removed the waiting cost. ([[clip-you-need-to-learn-about-llm-swarm-orchestration-right-now|neural-swarms build]])
 
 ## Whoever builds the prompt reads it and pays
 
@@ -59,3 +62,14 @@ pays for the call, so pick that place on purpose.
 
 - **Voice agents:** flat per-minute pricing is a taxi meter; token pricing is a snowball that re-bills the conversation each turn. Four 15-minute Gemini sessions cost at most ~$2.70, one 60-minute session up to $8.81. ([[convo-2026-12-27-oratory-voice-agent-sparring-partner-plus-coach|oratory agent]])
 - **1,000-agent swarm:** agents spent 23% of output tokens summarizing their own context, nearly four times what they spent messaging each other. ([[clip-scaling-swarms-to-thousands-of-agents|1,000-agent field report]])
+- **Tolan:** a voice companion rebuilds its context from parts each turn instead of keeping a transcript. Long transcripts degraded, and reused context was wrong as soon as the subject changed. ([[clip-tolan-voice-first-ai-companion-paula-dozsa-tolan|Tolan]])
+- **Claude Code:** each call resends the whole history, so the latest log record shows how full the session is. When compacting, say what to keep, such as changed files and failing tests. ([[clip-how-to-trigger-compaction-in-claude-session-externally|external compaction]])
+
+## Match the model to the stakes
+
+**Most turns don't need the best model.** Send routine work to small, cheap ones and save the strongest for moments where a mistake costs something.
+
+- **Tolan:** a cheap classifier reads each turn's emotional weight. First conversations and crises get the frontier model; moving a third of turns to a small one barely changed retention. ([[clip-tolan-voice-first-ai-companion-paula-dozsa-tolan|Tolan]])
+- **Open vs closed models:** open ones already take ~70% of tokens and closed ones ~70% of spending, by the speaker's reading. Receipts and claims go cheap; open-ended work goes to the frontier. ([[clip-2027-predictions|2027 predictions]])
+- **Memory extraction:** pulling names and topics out of a chat doesn't need a frontier model. The vendor estimates 30–150x fewer tokens with specialised ones. ([[clip-designing-data-layers-for-agentic-ai-patterns-for-state-memory-and-coordination-at-scale|agent data layers]])
+- **Laptop models:** a 15B model with 2.5B active parameters fits on a 16GB laptop and fixed two planted bugs, though that test ran through the maker's API. It suits offline and private work, not the hardest jobs. ([[clip-agi-is-coming|small capable models]])
