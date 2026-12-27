@@ -206,6 +206,11 @@ ul.tlist li{padding:18px 0;border-bottom:1px solid var(--line)}ul.tlist li>a.th{
 ul.tlist .stats{font:12px var(--mono);color:var(--faint);margin:3px 0 0}ul.tlist .stats .tw{color:var(--warn)}
 ul.tlist p{margin:8px 0 0;color:var(--dim);font-size:14.5px;line-height:1.6}
 ul.tlist .tk{color:var(--fg)}
+/* weekly refresher */
+.week h2{font-size:18px;line-height:1.35;letter-spacing:-.01em;color:var(--head);margin:34px 0 8px}
+.week p{font-size:15.5px;line-height:1.65;color:var(--fg);margin:0 0 12px}
+.week p a,.week li a{color:var(--accent)}.week p.reopen{font-size:14px;color:var(--dim)}
+.week a.wsrc{font:12px var(--mono);color:var(--faint);white-space:nowrap}
 .rc{margin:0 0 30px}.rc .day{margin:0 0 6px}
 .rc .changes{margin:0 0 8px}.rc .changes li{gap:0}.rc .changes .tag{flex:none;width:70px;text-align:center}.rc .changes li a{flex:none;margin-right:5px}
 .rc a.row{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);color:var(--fg)}

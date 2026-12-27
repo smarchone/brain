@@ -117,12 +117,13 @@ A short, plain refresher of what was read since the last one. Format and rules: 
    structural changes from a full refresh; they aren't reading.
 4. **Check** the numbers you use, and the sections you send the reader to, in the original sources.
 5. **Write** `$B/weekly/<date>.md`, then confirm every link resolves from the vault root.
-6. Commit only that file (`brain: week <date>`). Don't push.
+6. `$S render`: the post shows under Weekly in `docs/`, and each source link opens its brief. Fix any
+   `warn weekly` line. Commit (`brain: week <date>`). Don't push: that publishes it.
 7. Report the path and the headings, nothing more.
 
 ## `/brain render`
 
 `$S render`: regenerates `index.md`, `briefs.md` and `docs/`. The page opens on the first topic, a
-numbered index of its posts; Latest (sidebar) maps the 10 newest briefs as topic › idea › brief; All
+numbered index of its posts; Latest (sidebar) maps the 10 newest briefs as topic › idea › brief; Weekly opens the newest refresher; All
 briefs lists every one. Open `brain/docs/brain.html` in a browser; it
 works from `file://`. Warnings name a run without a summary or a point citing a missing brief.
