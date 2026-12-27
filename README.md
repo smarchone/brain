@@ -17,6 +17,7 @@ panel. It works straight from `file://`.
 briefs/      one brief per source: questions, context, aha, learnings
 topics/      the brain: each `## ` is an idea, each `- ` one brief's point (the only hand-edited source)
 runs/        what each refresh added, with a short summary
+weekly/      a short refresher of each week's reading, with what to reopen
 index.md     generated: every topic and idea
 briefs.md    generated: every brief, newest added first
 docs/        generated: the rendered page
@@ -30,7 +31,7 @@ from. A clipping and a conversation can sit under the same idea; that cross-link
 ## Building it
 
 The `/brain` skill in [`.claude/skills/brain/`](.claude/skills/brain/SKILL.md) maintains it with
-Claude Code (workflow in `SKILL.md`, formats in `brief-format.md` and `brain-format.md`). Sources live outside
+Claude Code (workflow in `SKILL.md`, formats in `brief-format.md`, `brain-format.md` and `week-format.md`). Sources live outside
 this repo: clippings in the folder above it, conversations in
 [golden-convo](https://github.com/smarchone/golden-convo).
 
@@ -38,6 +39,7 @@ this repo: clippings in the folder above it, conversations in
 |---|---|
 | `/brain refresh [--limit N]` | brief new sources, place their points under ideas, log the delta |
 | `/brain refresh full` | regroup topics and ideas, rename what isn't plain |
+| `/brain week` | write the weekly refresher of what was read |
 | `/brain render` | regenerate `index.md`, `briefs.md` and `docs/` |
 
 ```
