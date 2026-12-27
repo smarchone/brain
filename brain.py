@@ -255,7 +255,7 @@ details.toc>summary{display:none}
 .tree a.on{color:var(--accent);background:var(--accent-soft)}
 .tree a span{font:11.5px var(--mono);color:var(--faint);margin-left:6px}
 .tree .tn-topic>ul{display:none}.tree .tn-topic.open>ul{display:block}
-.tree .tn-home{font-weight:550;color:var(--fg);margin-bottom:2px}.tree .tn-topic+.tn-home{margin-top:14px}
+.tree .tn-home{font-weight:550;color:var(--fg);margin-bottom:2px}.tree .tn-topic+.tn-home{margin-top:14px}.tree .tn-home+.tn-topic{margin-top:14px}
 .tree .tn-home span{margin-left:8px;font-weight:400}
 .tn-topic{margin:0 0 12px}.tn-topic:not(.open){margin:0 0 2px}
 .tree .tn-t{font:500 14px var(--sans);color:var(--dim);display:flex;justify-content:space-between;gap:8px;white-space:nowrap}
@@ -802,14 +802,14 @@ def render_week(p: Path, briefs: dict, prev: Path | None, nxt: Path | None) -> s
 def render_tree(brain: dict) -> str:
     n = sum(1 for _ in brain.get("_briefs", []))
     rows = []
+    if weeks := load_weeks(ROOT):
+        w = f"w-{esc(weeks[0].stem)}"
+        rows.append(f"<a class=tn-home href='#{w}' data-v='{w}'>Weekly<span>{esc(nice_date(weeks[0].stem))}</span></a>")
     for t in brain["themes"]:
         kids = "".join(f"<li><a href='#{anchor(i['head'])}' data-v='{anchor(i['head'])}'>{inline(i['head'])}</a></li>"
                        for i in t["items"])
         rows.append(f"<div class=tn-topic><a class=tn-t href='#{tslug(t['name'])}' data-v='{tslug(t['name'])}' title='{esc(t['name'])}'><span class=tn-n>{esc(t['name'])}</span>"
                     f"<span>{len(t['items'])}</span></a><ul>{kids}</ul></div>")
-    if weeks := load_weeks(ROOT):
-        w = f"w-{esc(weeks[0].stem)}"
-        rows.append(f"<a class=tn-home href='#{w}' data-v='{w}'>Weekly<span>{esc(nice_date(weeks[0].stem))}</span></a>")
     rows += ["<a class=tn-home href='#overview' data-v=overview>Latest</a>",
              f"<a class=tn-home href='#briefs' data-v=briefs>All briefs<span>{n}</span></a>"]
     return f"<nav class=tree aria-label=Contents>{''.join(rows)}</nav>"
@@ -982,7 +982,7 @@ def render_wiki(brain: dict, briefs: dict, slug: str) -> str:
             k = next(n for n, x in enumerate(seq) if x[1] is i)
             views.append(render_article(t, i, briefs, brain, seq[k - 1] if k else None,
                                         seq[k + 1] if k + 1 < len(seq) else None))
-    home = tslug(brain["themes"][0]["name"]) if brain["themes"] else "overview"
+    home = f"w-{weeks[0].stem}" if weeks else tslug(brain["themes"][0]["name"]) if brain["themes"] else "overview"
     return (f"<div class=wiki data-home='{home}'><details class=toc><summary>Contents</summary>{render_tree(brain)}</details>"
             f"<div class=pane>{''.join(views)}</div><div class=split role=separator aria-orientation=vertical aria-label='Resize brief' title='Drag to resize · double-click to reset'></div><aside class=side aria-label=Brief data-slug='{esc(slug)}'></aside></div>{WIKI_JS}")
 

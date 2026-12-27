@@ -178,7 +178,7 @@ details.toc>summary{display:none}
 .tree a.on{color:var(--accent);background:var(--accent-soft)}
 .tree a span{font:11.5px var(--mono);color:var(--faint);margin-left:6px}
 .tree .tn-topic>ul{display:none}.tree .tn-topic.open>ul{display:block}
-.tree .tn-home{font-weight:550;color:var(--fg);margin-bottom:2px}.tree .tn-topic+.tn-home{margin-top:14px}
+.tree .tn-home{font-weight:550;color:var(--fg);margin-bottom:2px}.tree .tn-topic+.tn-home{margin-top:14px}.tree .tn-home+.tn-topic{margin-top:14px}
 .tree .tn-home span{margin-left:8px;font-weight:400}
 .tn-topic{margin:0 0 12px}.tn-topic:not(.open){margin:0 0 2px}
 .tree .tn-t{font:500 14px var(--sans);color:var(--dim);display:flex;justify-content:space-between;gap:8px;white-space:nowrap}

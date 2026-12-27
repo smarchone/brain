@@ -125,7 +125,7 @@ briefed, or if it never was. Format and rules: [week-format.md](week-format.md).
 
 ## `/brain render`
 
-`$S render`: regenerates `index.md`, `briefs.md` and `docs/`. The page opens on the first topic, a
-numbered index of its posts; Latest (sidebar) maps the 10 newest briefs as topic › idea › brief; Weekly opens the newest refresher; All
+`$S render`: regenerates `index.md`, `briefs.md` and `docs/`. The page opens on the newest
+weekly refresher (Weekly, top of the sidebar); each topic is a numbered index of its posts; Latest (sidebar) maps the 10 newest briefs as topic › idea › brief; All
 briefs lists every one. Open `brain/docs/brain.html` in a browser; it
 works from `file://`. Warnings name a run without a summary or a point citing a missing brief.
