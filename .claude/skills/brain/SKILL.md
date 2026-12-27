@@ -1,6 +1,6 @@
 ---
 name: brain
-description: Build and refresh the brain in brain/ (topics › ideas › points over clippings and golden convos, ytb-style), with a delta per refresh and a local rendered page. `/brain refresh [--limit N]` (incremental, default) briefs new sources and places their points under ideas, `/brain refresh full` regroups topics and ideas, `/brain week` writes the weekly refresher of what was read, `/brain render` rebuilds index.md and the page. Use when the user runs /brain refresh, /brain week or /brain render (formerly /ideas), or asks to refresh, update, render or regroup the brain's ideas in brain/, or for their weekly read, refresher or summary. Not the global /brain dump or session (capture and talk-through) and not /insights (the older thread layer).
+description: Build and refresh the brain in brain/ (topics › ideas › points over clippings and golden convos, ytb-style), with a delta per refresh and a local rendered page. `/brain refresh [--limit N]` (incremental, default) briefs new sources and places their points under ideas, `/brain refresh full` regroups topics and ideas, `/brain week [last | <date>]` writes the refresher of what was read that calendar week, whatever was refreshed, `/brain render` rebuilds index.md and the page. Use when the user runs /brain refresh, /brain week or /brain render (formerly /ideas), or asks to refresh, update, render or regroup the brain's ideas in brain/, or for their weekly read, refresher or summary. Not the global /brain dump or session (capture and talk-through) and not /insights (the older thread layer).
 ---
 
 # brain · the brain over clippings and convos
@@ -104,21 +104,23 @@ own: add its path to that brief's `covers:`, so one source never counts as two. 
    structural changes (new, merged, split, renamed, dropped), then `$S render` and commit (`brain: full refresh <date>`).
 4. Report in 3 lines. Over ~80 briefs: regroup per topic in batches, then reconcile names across topics.
 
-## `/brain week`
+## `/brain week [last | <date>]`
 
-A short, plain refresher of what was read since the last one. Format and rules: [week-format.md](week-format.md).
+A short, plain refresher of what the reader **read** that calendar week (Mon–Sun). Refreshes have nothing
+to do with it: a source belongs to the week it was clipped or the conversation happened, whenever it was
+briefed, or if it never was. Format and rules: [week-format.md](week-format.md).
 
-1. **Scope:** every run in `$B/runs/` not listed in the `covers:` of any `$B/weekly/*.md` and dated
-   after the newest one's `date:`, plus any later run from that same date. None → say there's nothing
-   new and stop. If sources new to the brain are waiting, say how many and suggest `/brain refresh`
-   first; don't run it.
-2. **Read** those runs in full, then the briefs behind the takeaways you pick.
-3. **Pick** up to 7 takeaways: most evidence, most useful to act on, or most changed by the week. Skip
-   structural changes from a full refresh; they aren't reading.
+1. **Scope:** `$S week` (this week so far), `$S week last`, or `$S week <any date in it>`. It lists every
+   source by reading date, with its brief or `-`, and the post's path. Use exactly that list; never pick
+   sources from `runs/`. No sources → say so, name the last week that has some, and stop.
+2. **Read** each source's brief; for `-`, read the source itself. Don't brief it or run a refresh.
+3. **Pick** up to 7 takeaways: most evidence, or most useful to act on.
 4. **Check** the numbers you use, and the sections you send the reader to, in the original sources.
-5. **Write** `$B/weekly/<date>.md`, then confirm every link resolves from the vault root.
-6. `$S render`: the post shows under Weekly in `docs/`, and each source link opens its brief. Fix any
-   `warn weekly` line. Commit (`brain: week <date>`). Don't push: that publishes it.
+5. **Write** the post at the path `$S week` gave, replacing an earlier version of the same week, then
+   confirm every link resolves from the vault root.
+6. `$S render`: the post shows under Weekly in `docs/`. A source link opens its brief, or the original if
+   it has none. Fix any `warn weekly` line. Commit only the post, `docs/` and generated files
+   (`brain: week <date>`). Don't push: that publishes it.
 7. Report the path and the headings, nothing more.
 
 ## `/brain render`

@@ -1,16 +1,16 @@
-# Weekly format · `weekly/<date>.md`
+# Weekly format · `weekly/<Sunday's date>.md`
 
 A refresher of what the reader read that week, for a weekly sit-down. They already read the sources
 once; the job is to bring the useful parts back fast and point to what's worth reopening. The reference
-example is `weekly/2026-12-28.md`: match its shape and tone.
+example is `weekly/2026-12-27.md`: match its shape and tone.
 
 ```md
 ---
 type: weekly
-date: <YYYY-MM-DD>
-covers: [<run file names without .md>]
+date: <Sunday, YYYY-MM-DD>
+week: <Monday> to <Sunday>
 ---
-# Week of <Mon D>: what you read
+# Week of <Mon D>–<D>: what you read
 
 <N> sources, mostly about <subject>. The headings are the takeaways. Stop there if one is already familiar.
 
@@ -35,7 +35,7 @@ covers: [<run file names without .md>]
 - **Headings carry it.** Reading only the headings must give the week. Each is a full claim, not a label.
 - **Plain words.** No metaphors, scene-setting, teasers, coined names or closing questions. Say what
   happened, who found it and the number. Explain a term in a few words or don't use it.
-- **Group by takeaway, not by source or refresh.** Cover the breadth of the week, not one theme.
+- **Group by takeaway, not by source.** Cover the breadth of the week, not one theme.
 - **One Reopen per takeaway,** linking the original clipping or convo (the brief's `cite:`), not the
   brief. Open the source to name the exact section or timestamp when it has one.
 - **Honest evidence.** Attribute self-reported numbers ("says it grew to"), and say when something is

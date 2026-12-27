@@ -39,7 +39,7 @@ this repo: clippings in the folder above it, conversations in
 |---|---|
 | `/brain refresh [--limit N]` | brief new sources, place their points under ideas, log the delta |
 | `/brain refresh full` | regroup topics and ideas, rename what isn't plain |
-| `/brain week` | write the weekly refresher of what was read |
+| `/brain week [last \| <date>]` | write the refresher of what was read that week |
 | `/brain render` | regenerate `index.md`, `briefs.md` and `docs/` |
 
 ```

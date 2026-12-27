@@ -14,6 +14,7 @@ Plain python3, no dependencies. The brain folder is this script's folder (or --r
   <root>/../briefs/       the briefs the points cite (read-only here)
 
   brain.py render                  regenerate index.md and docs/
+  brain.py week [last|DATE]        list what was read that week (Mon–Sun), by reading date, briefed or not
   brain.py delta [--base DIR]      diff topics/ against git HEAD (or --base DIR) → runs/<date>.md
 """
 from __future__ import annotations
@@ -25,6 +26,7 @@ import json
 import re
 import shutil
 import sys
+import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent       # the brain folder (<vault>/brain)
@@ -700,8 +702,51 @@ def video_row(v: str, briefs: dict) -> str:
 
 
 def load_weeks(d: Path) -> list[Path]:
-    """weekly/<date>.md, newest first."""
-    return sorted((d / "weekly").glob("*.md"), key=lambda p: p.stem, reverse=True)
+    """weekly/<date>.md, newest first; a week's own post goes before a catch-up of the same date."""
+    return sorted((d / "weekly").glob("*.md"), key=lambda p: (p.stem[:10], len(p.stem) == 10, p.stem), reverse=True)
+
+
+def source_briefs(briefs: dict) -> dict[str, str]:
+    """source path (as in cite: or covers:, no .md) → brief stem."""
+    out = {}
+    for v, b in briefs.items():
+        head = b["path"].read_text().split("\n---", 1)[0]
+        for line in re.findall(r"^(?:cite|covers):.*(?:\n[ \t]*-.*)*", head, re.M):
+            for x in re.findall(r"\[\[(.+?)(?:\|[^\]]*)?\]\]", line):
+                out[unicodedata.normalize("NFC", x.replace('\\"', '"'))] = v
+    return out
+
+
+def read_on(path: Path, head: str) -> str:
+    """The day a source was read: a clipping's created:, a convo's date (its file name)."""
+    if path.parts[-3:-2] == ("golden-convo",):
+        return path.name[:10]
+    m = re.search(r'^created:\s*"?(\d{4}-\d\d-\d\d)', head, re.M)
+    return m.group(1) if m else ""
+
+
+def cmd_week(a) -> None:
+    """Every source read Mon–Sun, by reading date. Refreshes don't matter; private convos are left out."""
+    day = dt.date.today() if a.when in ("this", "last") else dt.date.fromisoformat(a.when)
+    mon = day - dt.timedelta(days=day.weekday() + (7 if a.when == "last" else 0))
+    sun, vault = mon + dt.timedelta(days=6), ROOT.parent
+    by = source_briefs(load_briefs(ROOT))
+    rows, undated = [], []
+    for p in [*(vault / "Clippings").rglob("*.md"), *(vault / "golden-convo").glob("[0-9]*/*.md")]:
+        head = p.read_text().split("\n---", 1)[0]
+        if re.search(r"^labels:.*(?:\n[ \t]*-.*)*\bprivate\b", head, re.M):
+            continue
+        rel = p.relative_to(vault).as_posix()
+        day_ = read_on(p, head)
+        if not day_:
+            undated.append(rel)
+        elif mon.isoformat() <= day_ <= sun.isoformat():
+            rows.append((day_, rel, by.get(unicodedata.normalize("NFC", rel[:-3]), "-")))
+    print(f"week\t{mon} to {sun}\t{plural(len(rows), 'source')}\tpost: weekly/{sun}.md")
+    for x in sorted(rows):
+        print("\t".join(x))
+    for x in undated:
+        print(f"warn\tno created: date\t{x}", file=sys.stderr)
 
 
 def week_title(p: Path) -> str:
@@ -710,21 +755,23 @@ def week_title(p: Path) -> str:
 
 def render_week(p: Path, briefs: dict, prev: Path | None, nxt: Path | None) -> str:
     """One weekly refresher. A link to a source opens its brief, with the original one click further."""
-    by_cite = {}
-    for v, b in briefs.items():
-        m = re.search(r"\[\[([^\]|]+)", b["fm"].get("cite", ""))
-        if m:
-            by_cite[m.group(1)] = v
+    by_cite = source_briefs(briefs)
 
     def text(s: str) -> str:
         links: list[str] = []
 
         def keep(m):
             target, label = m.group(1), m.group(2) or Path(m.group(1)).name
-            v = by_cite.get(target) or (target.split("/")[-1] if target.split("/")[-1] in briefs else "")
+            v = by_cite.get(unicodedata.normalize("NFC", target)) or (target.split("/")[-1] if target.split("/")[-1] in briefs else "")
             if not v:
-                print(f"warn\tweekly {p.stem}: no brief for\t{target}", file=sys.stderr)
-                return label
+                src = ROOT.parent / f"{target}.md"      # not briefed yet: link the original instead
+                if not src.exists():
+                    print(f"warn\tweekly {p.stem}: no such source\t{target}", file=sys.stderr)
+                url = frontmatter(src).get("source", "")
+                if not url.startswith("http"):
+                    return label
+                links.append(f"<a href='{esc(url)}' target=_blank rel=noopener>{esc(label)}</a>")
+                return f"\x01{len(links) - 1}\x01"
             url = briefs[v]["fm"].get("url", "")
             links.append(f"<a href='#v-{esc(v)}' data-b=v-{esc(v)}>{esc(label)}</a>"
                          + (f" <a class=wsrc href='{esc(url)}' target=_blank rel=noopener>source ↗</a>" if url.startswith("http") else ""))
@@ -1101,11 +1148,12 @@ def main() -> None:
     ap.add_argument("--root", default=str(ROOT))
     sp = ap.add_subparsers(dest="cmd", required=True)
     sp.add_parser("render")
+    p = sp.add_parser("week"); p.add_argument("when", nargs="?", default="this", help="this (default), last, or any date in the week")
     p = sp.add_parser("delta"); p.add_argument("--base", help="a folder of topic files to diff against (default: git HEAD)")
     p.add_argument("--date"); p.add_argument("--dry", action="store_true", help="print, don't write runs/<date>.md")
     a = ap.parse_args()
     ROOT = Path(a.root).resolve()
-    {"render": cmd_render, "delta": cmd_delta}[a.cmd](a)
+    {"render": cmd_render, "delta": cmd_delta, "week": cmd_week}[a.cmd](a)
 
 
 if __name__ == "__main__":
