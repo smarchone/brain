@@ -1,6 +1,6 @@
 ---
 type: topic
-updated: 2026-12-10
+updated: 2026-12-27
 ---
 # System Design
 
@@ -15,6 +15,8 @@ the hardest case, and make everything that varies data it reads.
 - **Browser MOBA:** one combat↔strategy dial moves only data (time to kill, cooldowns, map size). Netcode is built once, for 10 players and the fastest combat; a dial that moved netcode would make two games. ([[convo-2026-11-03-lightweight-browser-moba-poc-shape-feel-dial-and|browser MOBA]])
 - **Educational Shorts:** voice, pacing, type and visual style are locked in templates; agents only generate each episode's facts, script and visuals. Even simple 2D diagrams read as one series. ([[convo-2026-11-14-how-an-agentic-pipeline-produces-consistent-educ|educational Shorts]])
 - **Docker Agent:** every agent runs on the same binary, so an agent is just a YAML file (model, instructions, tools) shipped through registries like an image. ([[convo-2026-10-11-docker-agent-runtime-for-simple-agents|Docker Agent]])
+- **Salesforce:** each customer's custom objects and rules are stored as metadata that one shared app reads, so a new customer needs no database change. ([[convo-2026-12-24-salesforce-customer-state-machine|Salesforce]])
+- **Oratory agent:** each negotiation is one small file with a brief, a persona, a hidden limit and a concession rule. A new practice case needs no code. ([[convo-2026-12-27-oratory-voice-agent-sparring-partner-plus-coach|oratory agent]])
 
 ## Serve the live number fast; settle it later
 

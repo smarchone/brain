@@ -1,6 +1,6 @@
 ---
 type: topic
-updated: 2026-12-10
+updated: 2026-12-27
 ---
 # Agent Runtime
 
@@ -17,6 +17,9 @@ many inside one host process, or drop the OS entirely, so you pay only for the w
 - **No OS at all:** Qwen3-0.6B booted on a ~50KB assembly OS ran ~5–10% faster than on Ubuntu. It has no network and no filesystem. ([[clip-this-ai-operating-system-is-smaller-than-this-thumbnail-llm-asm|llm.asm]])
 - **Cloudflare agents:** an agent is a Durable Object that sleeps with its own SQLite and keeps files in storage on isolates. A Linux sandbox attaches only for Python, compilers or servers, so the ~80% of turns that just read, search and edit pay for no idle container. (yours) ([[convo-2026-11-21-cloudflare-agents-sdk-and-computer-vs-sandbox|CF Agents SDK]])
 - **Telegram's docs:** no servers means a narrow box: no npm packages at runtime, no build step, async database only. ([[clip-telegram-serverless-main-page|Telegram Serverless docs]])
+- **15M web servers:** once guests share one process, the kernel's sockets are the next cost, at ~3.3KB each even when idle. Moving TCP/IP into the app cut an idle server to ~620 bytes and fit 16M in 10GB. ([[clip-15-million-web-servers-on-one-vm-smoltcp-dpdk-af-xdp|15M web servers]])
+- **OpenSwarm:** a waiting worker's process exits completely, and a daemon resumes the same session when someone mentions it. Idle workers cost nothing and keep their context. ([[clip-openswarm-vs-claude-code|OpenSwarm]])
+- Against: **The leanest runtime isn't the cheapest business.** LFI would beat V8 isolates on memory, but it can't run fast JavaScript. Fewer developers means emptier servers, and utilization drives cost more than the last 10% of CPU. ([[clip-lightweight-fault-isolation|LFI vs V8]])
 
 ## Every agent needs one long-lived home
 
@@ -29,6 +32,8 @@ replays after a crash.
 - **pi harness:** it grew from a local process into a client/server layer with replicated sessions, because sessions had to outlive the process. ([[convo-2026-09-27-pi-harness-vs-agent-sdks|pi harness]])
 - **Four clouds:** at Google, AWS, Vercel and Cloudflare the session has replaced the request as the unit of compute. State lives in an actor (chatty agents) or a workflow log (auditable pipelines). ([[convo-2026-10-23-agent-governance-layers-and-the-converging-agent|agent governance]])
 - Against: **A hobby chat needs no home.** On Cloudflare, every cut removed a product until one stateless Worker was left; the browser holds the history. ([[convo-2026-11-13-cloudflare-hobby-agent-chat-stateless-worker-bro|Cloudflare hobby chat]])
+- **Grok Bot vs Perplexity:** a computer that stays signed in suits recurring chores; a sandbox wiped after each task suits one finished report. The lasting one is handier and riskier, since one confused bot can reach every login. ([[convo-2026-12-16-personal-ai-agents-persistence-not-judgment|personal agents]])
+- **LangChain:** agents that run for minutes or hours outlive an HTTP request. That forced a move from simple API serving to a managed runtime with saved checkpoints. ([[convo-2026-12-25-langchain-evolution-free-layer-thins|LangChain evolution]])
 
 See also: Agents must wake without a request
 
@@ -38,6 +43,7 @@ See also: Agents must wake without a request
 runtime by whether it can wake on its own, with a timer and its own state.
 
 - **Telegram Serverless:** no cron and no background worker, so a bot only reacts to a message or tap. It fits chat micro-apps, not scheduled digests. ([[clip-telegram-serverless-tldr|Telegram Serverless]])
+- **OpenSwarm:** it sits outside the coding CLI, so it can't wake the coordinator once that agent ends its turn. The coordinator hears back only while it is blocked waiting. ([[clip-openswarm-vs-claude-code|OpenSwarm]])
 
 ## Whoever builds the prompt reads it and pays
 
@@ -46,3 +52,10 @@ pays for the call, so pick that place on purpose.
 
 - **Cloudflare hobby chat:** a stateless Worker adds the hidden prompt and skills to the history the browser sends, and the owner pays from a daily free quota. So the Worker trims history and rate-limits the public endpoint. ([[convo-2026-11-13-cloudflare-hobby-agent-chat-stateless-worker-bro|Cloudflare hobby chat]])
 - **Claude artifact:** the page itself builds the prompt and calls Claude. The hidden skill is readable in devtools, the viewer pays instead of the owner, and the whole conversation resends every turn under a 256 KiB cap. ([[convo-2026-11-27-skill-app-on-claude-artifacts-distilled|artifact chat app]])
+
+## Long sessions pay again for their history
+
+**An agent's own past becomes its biggest bill.** Every turn resends the history or squeezes it into a summary, so long sessions cost more than the work inside them suggests. Prefer short sessions with a written handoff.
+
+- **Voice agents:** flat per-minute pricing is a taxi meter; token pricing is a snowball that re-bills the conversation each turn. Four 15-minute Gemini sessions cost at most ~$2.70, one 60-minute session up to $8.81. ([[convo-2026-12-27-oratory-voice-agent-sparring-partner-plus-coach|oratory agent]])
+- **1,000-agent swarm:** agents spent 23% of output tokens summarizing their own context, nearly four times what they spent messaging each other. ([[clip-scaling-swarms-to-thousands-of-agents|1,000-agent field report]])
